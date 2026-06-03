@@ -1,0 +1,2211 @@
+{
+  "$meta": {
+    "version": "1.0.0",
+    "source": "OSM Map Features + Geofabrik regional taginfo (DE/Berlin)",
+    "licence": "ODbL",
+    "note": "static catalog, dev-only refresh; multi-key OR matching"
+  },
+  "groups": [
+    {
+      "id": "food_drink",
+      "label_de": "Essen & Trinken",
+      "label_en": "Food & drink",
+      "categories": [
+        {
+          "id": "restaurant",
+          "label_de": "Restaurant",
+          "label_en": "Restaurant",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "restaurant" } ],
+          "synonyms": [ "lokal", "gaststätte", "eatery" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "fast_food",
+          "label_de": "Imbiss / Schnellrestaurant",
+          "label_en": "Fast food",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "fast_food" } ],
+          "synonyms": [ "imbiss", "snack" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "doener",
+          "label_de": "Döner / Kebap",
+          "label_en": "Kebab",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "~", "value": "^(fast_food|restaurant)$" } ],
+          "synonyms": [ "döner", "doener", "kebab", "kebap", "cuisine=kebab" ],
+          "approx_count_de": null,
+          "in_wiki": false
+        },
+        {
+          "id": "cafe",
+          "label_de": "Café",
+          "label_en": "Cafe",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "cafe" } ],
+          "synonyms": [ "kaffee", "coffee", "coffee_shop" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "pub",
+          "label_de": "Kneipe / Pub",
+          "label_en": "Pub",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "pub" } ],
+          "synonyms": [ "kneipe", "wirtshaus" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bar",
+          "label_de": "Bar",
+          "label_en": "Bar",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bar" } ],
+          "synonyms": [ "cocktailbar", "drinks" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "biergarten",
+          "label_de": "Biergarten",
+          "label_en": "Beer garden",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "biergarten" } ],
+          "synonyms": [ "beer_garden" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "ice_cream",
+          "label_de": "Eisdiele",
+          "label_en": "Ice cream",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "ice_cream" } ],
+          "synonyms": [ "eis", "gelateria", "gelato", "eiscafe" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "food_court",
+          "label_de": "Food Court",
+          "label_en": "Food court",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "food_court" } ],
+          "synonyms": [ "markthalle" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bakery",
+          "label_de": "Bäckerei",
+          "label_en": "Bakery",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "bakery" } ],
+          "synonyms": [ "bäcker", "backshop", "brot" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "pastry",
+          "label_de": "Konditorei / Patisserie",
+          "label_en": "Pastry shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "pastry" } ],
+          "synonyms": [ "konditorei", "patisserie", "kuchen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "butcher",
+          "label_de": "Metzgerei / Fleischerei",
+          "label_en": "Butcher",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "butcher" } ],
+          "synonyms": [ "metzger", "fleischer", "fleischerei" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "confectionery",
+          "label_de": "Süßwaren / Schokolade",
+          "label_en": "Confectionery",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "confectionery" } ],
+          "synonyms": [ "süßwaren", "schokolade", "bonbon", "candy" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "deli",
+          "label_de": "Feinkost / Delikatessen",
+          "label_en": "Deli",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "deli" } ],
+          "synonyms": [ "feinkost", "delikatessen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "greengrocer",
+          "label_de": "Obst & Gemüse",
+          "label_en": "Greengrocer",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "greengrocer" } ],
+          "synonyms": [ "obst", "gemüse", "gemüsehändler" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "cheese",
+          "label_de": "Käseladen",
+          "label_en": "Cheese shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "cheese" } ],
+          "synonyms": [ "käse" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "seafood",
+          "label_de": "Fischgeschäft",
+          "label_en": "Seafood / fishmonger",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "seafood" } ],
+          "synonyms": [ "fisch", "fischhändler" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "beverages",
+          "label_de": "Getränkemarkt",
+          "label_en": "Beverages",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "beverages" } ],
+          "synonyms": [ "getränke", "getränkemarkt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "wine_shop",
+          "label_de": "Weinhandlung",
+          "label_en": "Wine shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "wine" } ],
+          "synonyms": [ "wein", "weinhandlung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "coffee_shop_retail",
+          "label_de": "Kaffeegeschäft (Bohnen)",
+          "label_en": "Coffee retail",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "coffee" } ],
+          "synonyms": [ "kaffeebohnen", "rösterei" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "nightclub",
+          "label_de": "Nachtclub / Disco",
+          "label_en": "Nightclub",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "nightclub" } ],
+          "synonyms": [ "club", "disco", "diskothek" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "vending_machine",
+          "label_de": "Verkaufsautomat",
+          "label_en": "Vending machine",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "vending_machine" } ],
+          "synonyms": [ "automat", "snackautomat" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "pasta_shop",
+          "label_de": "Nudelmanufaktur",
+          "label_en": "Pasta shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "pasta" } ],
+          "synonyms": [ "pasta", "nudeln" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "chocolate_shop",
+          "label_de": "Schokoladengeschäft",
+          "label_en": "Chocolate shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "chocolate" } ],
+          "synonyms": [ "schokolade", "pralinen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "spices_shop",
+          "label_de": "Gewürzladen",
+          "label_en": "Spices shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "spices" } ],
+          "synonyms": [ "gewürze", "spices" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "health_food",
+          "label_de": "Bioladen / Reformhaus",
+          "label_en": "Health food shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "health_food" } ],
+          "synonyms": [ "bioladen", "reformhaus", "naturkost" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "tea_shop",
+          "label_de": "Teegeschäft",
+          "label_en": "Tea shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "tea" } ],
+          "synonyms": [ "tee", "teeladen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "farm_shop",
+          "label_de": "Hofladen",
+          "label_en": "Farm shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "farm" } ],
+          "synonyms": [ "hofladen", "bauernladen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    },
+    {
+      "id": "shopping_services",
+      "label_de": "Einkaufen & Services",
+      "label_en": "Shopping & services",
+      "categories": [
+        {
+          "id": "supermarket",
+          "label_de": "Supermarkt",
+          "label_en": "Supermarket",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "supermarket" } ],
+          "synonyms": [ "supermarkt", "lebensmittel" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "convenience",
+          "label_de": "Mini-Markt / Kiosk",
+          "label_en": "Convenience store",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "convenience" } ],
+          "synonyms": [ "tante-emma", "nahversorger" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "spaeti",
+          "label_de": "Späti / Spätkauf",
+          "label_en": "Späti (late-night kiosk)",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "~", "value": "^(convenience|kiosk)$" } ],
+          "synonyms": [ "späti", "spaeti", "spätkauf", "kiosk" ],
+          "approx_count_de": null,
+          "in_wiki": false
+        },
+        {
+          "id": "kiosk",
+          "label_de": "Kiosk",
+          "label_en": "Kiosk",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "kiosk" } ],
+          "synonyms": [ "büdchen", "trinkhalle" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "clothes",
+          "label_de": "Bekleidung",
+          "label_en": "Clothes",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "clothes" } ],
+          "synonyms": [ "kleidung", "mode", "boutique" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "chemist",
+          "label_de": "Drogerie",
+          "label_en": "Chemist / drugstore",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "chemist" } ],
+          "synonyms": [ "drogerie", "dm", "rossmann", "müller" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "hairdresser",
+          "label_de": "Friseur",
+          "label_en": "Hairdresser",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "hairdresser" } ],
+          "synonyms": [ "friseur", "frisör", "barber" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "beauty",
+          "label_de": "Kosmetik / Nagelstudio",
+          "label_en": "Beauty",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "beauty" } ],
+          "synonyms": [ "kosmetik", "nagelstudio", "nails" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "baumarkt",
+          "label_de": "Baumarkt",
+          "label_en": "DIY / hardware store",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "~", "value": "^(doityourself|hardware)$" } ],
+          "synonyms": [ "baumarkt", "obi", "hornbach", "bauhaus", "heimwerker" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "doityourself",
+          "label_de": "Heimwerkermarkt",
+          "label_en": "DIY store",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "doityourself" } ],
+          "synonyms": [ "heimwerker", "diy" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "hardware",
+          "label_de": "Eisenwaren",
+          "label_en": "Hardware",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "hardware" } ],
+          "synonyms": [ "eisenwaren", "werkzeug" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "florist",
+          "label_de": "Blumenladen",
+          "label_en": "Florist",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "florist" } ],
+          "synonyms": [ "blumen", "blumenladen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "optician",
+          "label_de": "Optiker",
+          "label_en": "Optician",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "optician" } ],
+          "synonyms": [ "optiker", "brille", "fielmann" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "electronics",
+          "label_de": "Elektronikmarkt",
+          "label_en": "Electronics",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "electronics" } ],
+          "synonyms": [ "elektronik", "saturn", "media_markt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "mobile_phone",
+          "label_de": "Handygeschäft",
+          "label_en": "Mobile phone shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "mobile_phone" } ],
+          "synonyms": [ "handy", "smartphone", "telefonladen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "books",
+          "label_de": "Buchhandlung",
+          "label_en": "Bookshop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "books" } ],
+          "synonyms": [ "buchladen", "bücher" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "shoes",
+          "label_de": "Schuhgeschäft",
+          "label_en": "Shoe shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "shoes" } ],
+          "synonyms": [ "schuhe", "schuhladen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "furniture",
+          "label_de": "Möbelgeschäft",
+          "label_en": "Furniture",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "furniture" } ],
+          "synonyms": [ "möbel", "ikea", "möbelhaus" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "department_store",
+          "label_de": "Kaufhaus",
+          "label_en": "Department store",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "department_store" } ],
+          "synonyms": [ "kaufhaus", "warenhaus", "galeria" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "hardware_general_craft",
+          "label_de": "Handwerksbetrieb",
+          "label_en": "Craft business",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "~", "value": "^(electrician|plumber|carpenter|painter|tiler|roofer|gardener|locksmith)$" } ],
+          "synonyms": [ "handwerker", "betrieb", "gewerk" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bank",
+          "label_de": "Bank",
+          "label_en": "Bank",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bank" } ],
+          "synonyms": [ "sparkasse", "filiale" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "atm",
+          "label_de": "Geldautomat",
+          "label_en": "ATM",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "atm" } ],
+          "synonyms": [ "geldautomat", "bankomat", "cash" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "post_office",
+          "label_de": "Postfiliale",
+          "label_en": "Post office",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "post_office" } ],
+          "synonyms": [ "post", "postamt", "filiale" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "parcel_locker",
+          "label_de": "Packstation / Paketautomat",
+          "label_en": "Parcel locker",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "parcel_locker" } ],
+          "synonyms": [ "packstation", "paketautomat", "dhl", "amenity=post_office+post_office=post_partner (legacy)" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "laundry",
+          "label_de": "Wäscherei / Waschsalon",
+          "label_en": "Laundry",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "laundry" } ],
+          "synonyms": [ "wäscherei", "waschsalon" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "dry_cleaning",
+          "label_de": "Reinigung",
+          "label_en": "Dry cleaning",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "dry_cleaning" } ],
+          "synonyms": [ "reinigung", "textilreinigung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "tobacco",
+          "label_de": "Tabakwaren",
+          "label_en": "Tobacco",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "tobacco" } ],
+          "synonyms": [ "tabak", "zigaretten" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "jewelry",
+          "label_de": "Schmuck / Juwelier",
+          "label_en": "Jewelry",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "jewelry" } ],
+          "synonyms": [ "schmuck", "juwelier", "goldschmied" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "toys",
+          "label_de": "Spielwaren",
+          "label_en": "Toy shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "toys" } ],
+          "synonyms": [ "spielzeug", "spielwaren" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "sports_shop",
+          "label_de": "Sportgeschäft",
+          "label_en": "Sports shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "sports" } ],
+          "synonyms": [ "sportartikel", "decathlon" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bicycle_shop",
+          "label_de": "Fahrradgeschäft",
+          "label_en": "Bicycle shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "bicycle" } ],
+          "synonyms": [ "fahrrad", "fahrradladen", "radwerkstatt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "car_shop",
+          "label_de": "Autohaus",
+          "label_en": "Car dealership",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "car" } ],
+          "synonyms": [ "autohaus", "autohändler" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "car_repair",
+          "label_de": "Kfz-Werkstatt",
+          "label_en": "Car repair",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "car_repair" } ],
+          "synonyms": [ "werkstatt", "autowerkstatt", "kfz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "hearing_aids",
+          "label_de": "Hörgeräteakustiker",
+          "label_en": "Hearing aids",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "hearing_aids" } ],
+          "synonyms": [ "hörgeräte", "akustiker" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "newsagent",
+          "label_de": "Zeitschriftenladen",
+          "label_en": "Newsagent",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "newsagent" } ],
+          "synonyms": [ "zeitschriften", "presse", "lotto" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "variety_store",
+          "label_de": "Ein-Euro-Laden",
+          "label_en": "Variety store",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "variety_store" } ],
+          "synonyms": [ "1-euro-laden", "tedi", "action" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "cosmetics_shop",
+          "label_de": "Parfümerie",
+          "label_en": "Cosmetics / perfumery",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "cosmetics" } ],
+          "synonyms": [ "parfümerie", "parfüm", "kosmetik" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "outdoor_shop",
+          "label_de": "Outdoor-Ausstatter",
+          "label_en": "Outdoor shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "outdoor" } ],
+          "synonyms": [ "outdoor", "wandern", "globetrotter" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "second_hand",
+          "label_de": "Secondhand",
+          "label_en": "Second hand",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "second_hand" } ],
+          "synonyms": [ "secondhand", "gebraucht" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "charity_shop",
+          "label_de": "Sozialkaufhaus",
+          "label_en": "Charity shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "charity" } ],
+          "synonyms": [ "sozialkaufhaus", "oxfam" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "stationery",
+          "label_de": "Schreibwaren",
+          "label_en": "Stationery",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "stationery" } ],
+          "synonyms": [ "schreibwaren", "bürobedarf" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "computer_shop",
+          "label_de": "Computergeschäft",
+          "label_en": "Computer shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "computer" } ],
+          "synonyms": [ "computer", "pc", "laptop" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "pet_shop",
+          "label_de": "Tierbedarf / Zoohandlung",
+          "label_en": "Pet shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "pet" } ],
+          "synonyms": [ "tierbedarf", "zoohandlung", "fressnapf" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "garden_centre",
+          "label_de": "Gartencenter",
+          "label_en": "Garden centre",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "garden_centre" } ],
+          "synonyms": [ "gartencenter", "gärtnerei" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "travel_agency",
+          "label_de": "Reisebüro",
+          "label_en": "Travel agency",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "travel_agency" } ],
+          "synonyms": [ "reisebüro", "reisen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "tattoo",
+          "label_de": "Tattoo-Studio",
+          "label_en": "Tattoo studio",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "tattoo" } ],
+          "synonyms": [ "tattoo", "tätowierer" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "copyshop",
+          "label_de": "Copyshop",
+          "label_en": "Copy shop",
+          "tags": [ { "element": "nwr", "key": "shop", "op": "=", "value": "copyshop" } ],
+          "synonyms": [ "copyshop", "kopierladen", "druck" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "money_lender",
+          "label_de": "Wechselstube",
+          "label_en": "Bureau de change",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bureau_de_change" } ],
+          "synonyms": [ "wechselstube", "geldwechsel" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "marketplace",
+          "label_de": "Marktplatz / Wochenmarkt",
+          "label_en": "Marketplace",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "marketplace" } ],
+          "synonyms": [ "wochenmarkt", "markt", "flohmarkt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label_de": "Gesundheit",
+      "label_en": "Health",
+      "categories": [
+        {
+          "id": "pharmacy",
+          "label_de": "Apotheke",
+          "label_en": "Pharmacy",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "pharmacy" } ],
+          "synonyms": [ "apotheke", "notapotheke", "rezept" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "hospital",
+          "label_de": "Krankenhaus",
+          "label_en": "Hospital",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "hospital" } ],
+          "synonyms": [ "krankenhaus", "klinik", "klinikum" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "clinic",
+          "label_de": "Klinik / Ambulanz",
+          "label_en": "Clinic",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "clinic" } ],
+          "synonyms": [ "ambulanz", "poliklinik", "tagesklinik" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "doctors",
+          "label_de": "Arztpraxis",
+          "label_en": "Doctors",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "doctors" } ],
+          "synonyms": [ "arzt", "praxis", "hausarzt", "facharzt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "dentist",
+          "label_de": "Zahnarzt",
+          "label_en": "Dentist",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "dentist" } ],
+          "synonyms": [ "zahnarzt", "zahnarztpraxis" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "veterinary",
+          "label_de": "Tierarzt",
+          "label_en": "Veterinary",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "veterinary" } ],
+          "synonyms": [ "tierarzt", "tierklinik" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "healthcare_centre",
+          "label_de": "Gesundheitszentrum",
+          "label_en": "Healthcare centre",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "centre" } ],
+          "synonyms": [ "gesundheitszentrum", "mvz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "physiotherapist",
+          "label_de": "Physiotherapie",
+          "label_en": "Physiotherapist",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "physiotherapist" } ],
+          "synonyms": [ "physiotherapie", "physio", "krankengymnastik" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "laboratory",
+          "label_de": "Labor",
+          "label_en": "Laboratory",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "laboratory" } ],
+          "synonyms": [ "labor", "blutlabor" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "psychotherapist",
+          "label_de": "Psychotherapie",
+          "label_en": "Psychotherapist",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "psychotherapist" } ],
+          "synonyms": [ "psychotherapie", "therapeut" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "alternative_medicine",
+          "label_de": "Heilpraktiker",
+          "label_en": "Alternative medicine",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "alternative" } ],
+          "synonyms": [ "heilpraktiker", "naturheilkunde" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "blood_donation",
+          "label_de": "Blutspende",
+          "label_en": "Blood donation",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "blood_donation" } ],
+          "synonyms": [ "blutspende" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "midwife",
+          "label_de": "Hebamme",
+          "label_en": "Midwife",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "midwife" } ],
+          "synonyms": [ "hebamme", "geburtshilfe" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "nursing_home",
+          "label_de": "Pflegeheim",
+          "label_en": "Nursing home",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "nursing_home" } ],
+          "synonyms": [ "pflegeheim", "altenheim", "seniorenheim" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "healthcare_dialysis",
+          "label_de": "Dialysezentrum",
+          "label_en": "Dialysis",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "dialysis" } ],
+          "synonyms": [ "dialyse" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "healthcare_optometrist",
+          "label_de": "Optometrist",
+          "label_en": "Optometrist",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "optometrist" } ],
+          "synonyms": [ "optometrist", "sehtest" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "healthcare_podiatrist",
+          "label_de": "Podologie / Fußpflege",
+          "label_en": "Podiatrist",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "podiatrist" } ],
+          "synonyms": [ "podologie", "fußpflege" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "healthcare_speech_therapist",
+          "label_de": "Logopädie",
+          "label_en": "Speech therapist",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "speech_therapist" } ],
+          "synonyms": [ "logopädie", "sprachtherapie" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "healthcare_occupational_therapist",
+          "label_de": "Ergotherapie",
+          "label_en": "Occupational therapist",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "occupational_therapist" } ],
+          "synonyms": [ "ergotherapie" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "healthcare_rehabilitation",
+          "label_de": "Reha-Klinik",
+          "label_en": "Rehabilitation",
+          "tags": [ { "element": "nwr", "key": "healthcare", "op": "=", "value": "rehabilitation" } ],
+          "synonyms": [ "reha", "rehabilitation" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "first_aid_defibrillator",
+          "label_de": "Defibrillator (AED)",
+          "label_en": "Defibrillator",
+          "tags": [ { "element": "nwr", "key": "emergency", "op": "=", "value": "defibrillator" } ],
+          "synonyms": [ "aed", "defibrillator", "erste_hilfe" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "label_de": "Verkehr & Mobilität",
+      "label_en": "Transport & mobility",
+      "categories": [
+        {
+          "id": "bus_stop",
+          "label_de": "Bushaltestelle",
+          "label_en": "Bus stop",
+          "tags": [ { "element": "node", "key": "highway", "op": "=", "value": "bus_stop" } ],
+          "synonyms": [ "bushaltestelle", "bus" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "tram_stop",
+          "label_de": "Straßenbahnhaltestelle",
+          "label_en": "Tram stop",
+          "tags": [ { "element": "nwr", "key": "railway", "op": "=", "value": "tram_stop" } ],
+          "synonyms": [ "tram", "straßenbahn", "strassenbahn" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "train_station",
+          "label_de": "Bahnhof / Haltepunkt",
+          "label_en": "Train station / halt",
+          "tags": [ { "element": "nwr", "key": "railway", "op": "~", "value": "^(station|halt)$" } ],
+          "synonyms": [ "bahnhof", "haltepunkt", "zug", "s-bahn", "regionalbahn" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "subway_station",
+          "label_de": "U-Bahnhof",
+          "label_en": "Subway station",
+          "tags": [
+            { "element": "nwr", "key": "station", "op": "=", "value": "subway" },
+            { "element": "nwr", "key": "railway", "op": "=", "value": "subway_entrance" }
+          ],
+          "synonyms": [ "u-bahn", "ubahn", "metro", "untergrundbahn" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "light_rail_station",
+          "label_de": "Stadtbahn",
+          "label_en": "Light rail station",
+          "tags": [ { "element": "nwr", "key": "station", "op": "=", "value": "light_rail" } ],
+          "synonyms": [ "stadtbahn", "light_rail" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "public_transport_station",
+          "label_de": "ÖPNV-Station",
+          "label_en": "Public transport station",
+          "tags": [ { "element": "nwr", "key": "public_transport", "op": "=", "value": "station" } ],
+          "synonyms": [ "öpnv", "station", "verkehrsknoten" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "fuel",
+          "label_de": "Tankstelle",
+          "label_en": "Fuel / petrol station",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "fuel" } ],
+          "synonyms": [ "tankstelle", "tanken", "benzin" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "charging_station",
+          "label_de": "Ladesäule",
+          "label_en": "Charging station",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "charging_station" } ],
+          "synonyms": [ "ladesäule", "ladestation", "elektro", "ev" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "parking",
+          "label_de": "Parkplatz",
+          "label_en": "Parking",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "parking" } ],
+          "synonyms": [ "parkplatz", "parkhaus", "parken" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bicycle_rental",
+          "label_de": "Fahrradverleih",
+          "label_en": "Bicycle rental",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bicycle_rental" } ],
+          "synonyms": [ "fahrradverleih", "leihrad", "bikesharing", "nextbike" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bicycle_parking",
+          "label_de": "Fahrradabstellplatz",
+          "label_en": "Bicycle parking",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bicycle_parking" } ],
+          "synonyms": [ "fahrradständer", "radabstellanlage" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "taxi",
+          "label_de": "Taxistand",
+          "label_en": "Taxi",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "taxi" } ],
+          "synonyms": [ "taxi", "taxistand" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "car_sharing",
+          "label_de": "Carsharing",
+          "label_en": "Car sharing",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "car_sharing" } ],
+          "synonyms": [ "carsharing", "car2go", "miles" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "car_rental",
+          "label_de": "Autovermietung",
+          "label_en": "Car rental",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "car_rental" } ],
+          "synonyms": [ "autovermietung", "mietwagen", "sixt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "ferry_terminal",
+          "label_de": "Fähranleger",
+          "label_en": "Ferry terminal",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "ferry_terminal" } ],
+          "synonyms": [ "fähre", "anleger", "fähranleger" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bicycle_repair_station",
+          "label_de": "Fahrrad-Reparaturstation",
+          "label_en": "Bicycle repair station",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bicycle_repair_station" } ],
+          "synonyms": [ "reparaturstation", "luftpumpe" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "motorcycle_parking",
+          "label_de": "Motorradparkplatz",
+          "label_en": "Motorcycle parking",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "motorcycle_parking" } ],
+          "synonyms": [ "motorrad", "motorradparkplatz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "parking_entrance",
+          "label_de": "Parkhaus-Einfahrt",
+          "label_en": "Parking entrance",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "parking_entrance" } ],
+          "synonyms": [ "einfahrt", "parkhaus" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "car_wash",
+          "label_de": "Autowaschanlage",
+          "label_en": "Car wash",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "car_wash" } ],
+          "synonyms": [ "waschanlage", "autowäsche" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "vehicle_inspection",
+          "label_de": "TÜV / Prüfstelle",
+          "label_en": "Vehicle inspection",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "vehicle_inspection" } ],
+          "synonyms": [ "tüv", "dekra", "hauptuntersuchung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "aerodrome",
+          "label_de": "Flugplatz / Flughafen",
+          "label_en": "Aerodrome / airport",
+          "tags": [ { "element": "nwr", "key": "aeroway", "op": "=", "value": "aerodrome" } ],
+          "synonyms": [ "flughafen", "flugplatz", "airport" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "elevator",
+          "label_de": "Aufzug",
+          "label_en": "Elevator",
+          "tags": [ { "element": "nwr", "key": "highway", "op": "=", "value": "elevator" } ],
+          "synonyms": [ "aufzug", "fahrstuhl", "lift" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bicycle_charging_station",
+          "label_de": "E-Bike-Ladestation",
+          "label_en": "Bicycle charging station",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bicycle_charging_station" } ],
+          "synonyms": [ "e-bike", "pedelec", "akku" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    },
+    {
+      "id": "culture_education",
+      "label_de": "Kultur & Bildung",
+      "label_en": "Culture & education",
+      "categories": [
+        {
+          "id": "museum",
+          "label_de": "Museum",
+          "label_en": "Museum",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "museum" } ],
+          "synonyms": [ "museum", "ausstellung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "gallery",
+          "label_de": "Galerie",
+          "label_en": "Gallery",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "gallery" } ],
+          "synonyms": [ "galerie", "kunstgalerie" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "attraction",
+          "label_de": "Sehenswürdigkeit",
+          "label_en": "Attraction",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "attraction" } ],
+          "synonyms": [ "sehenswürdigkeit", "highlight" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "artwork",
+          "label_de": "Kunstwerk",
+          "label_en": "Artwork",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "artwork" } ],
+          "synonyms": [ "kunstwerk", "skulptur", "statue", "mural" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "viewpoint",
+          "label_de": "Aussichtspunkt",
+          "label_en": "Viewpoint",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "viewpoint" } ],
+          "synonyms": [ "aussichtspunkt", "panorama", "ausblick" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "theatre",
+          "label_de": "Theater",
+          "label_en": "Theatre",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "theatre" } ],
+          "synonyms": [ "theater", "schauspielhaus", "oper" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "cinema",
+          "label_de": "Kino",
+          "label_en": "Cinema",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "cinema" } ],
+          "synonyms": [ "kino", "lichtspiele", "filmtheater" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "arts_centre",
+          "label_de": "Kulturzentrum",
+          "label_en": "Arts centre",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "arts_centre" } ],
+          "synonyms": [ "kulturzentrum", "kulturhaus" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "library",
+          "label_de": "Bibliothek",
+          "label_en": "Library",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "library" } ],
+          "synonyms": [ "bibliothek", "bücherei", "stadtbibliothek" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "place_of_worship",
+          "label_de": "Gotteshaus",
+          "label_en": "Place of worship",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "place_of_worship" } ],
+          "synonyms": [ "kirche", "moschee", "synagoge", "tempel", "kapelle" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "school",
+          "label_de": "Schule",
+          "label_en": "School",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "school" } ],
+          "synonyms": [ "schule", "grundschule", "gymnasium" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "university",
+          "label_de": "Universität",
+          "label_en": "University",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "university" } ],
+          "synonyms": [ "universität", "uni", "hochschule" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "college",
+          "label_de": "Fachschule / College",
+          "label_en": "College",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "college" } ],
+          "synonyms": [ "fachschule", "berufsschule", "college" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "kindergarten",
+          "label_de": "Kindergarten / Kita",
+          "label_en": "Kindergarten",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "kindergarten" } ],
+          "synonyms": [ "kindergarten", "kita", "kindertagesstätte" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "music_school",
+          "label_de": "Musikschule",
+          "label_en": "Music school",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "music_school" } ],
+          "synonyms": [ "musikschule" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "historic_monument",
+          "label_de": "Denkmal / Mahnmal",
+          "label_en": "Monument / memorial",
+          "tags": [ { "element": "nwr", "key": "historic", "op": "~", "value": "^(monument|memorial)$" } ],
+          "synonyms": [ "denkmal", "mahnmal", "gedenkstätte" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "historic_castle",
+          "label_de": "Burg / Schloss",
+          "label_en": "Castle",
+          "tags": [ { "element": "nwr", "key": "historic", "op": "=", "value": "castle" } ],
+          "synonyms": [ "burg", "schloss", "festung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "historic_ruins",
+          "label_de": "Ruine",
+          "label_en": "Ruins",
+          "tags": [ { "element": "nwr", "key": "historic", "op": "=", "value": "ruins" } ],
+          "synonyms": [ "ruine", "überreste" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "historic_archaeological_site",
+          "label_de": "Archäologische Stätte",
+          "label_en": "Archaeological site",
+          "tags": [ { "element": "nwr", "key": "historic", "op": "=", "value": "archaeological_site" } ],
+          "synonyms": [ "ausgrabung", "archäologie" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "man_made_tower",
+          "label_de": "Turm",
+          "label_en": "Tower",
+          "tags": [ { "element": "nwr", "key": "man_made", "op": "~", "value": "^(tower|lighthouse)$" } ],
+          "synonyms": [ "turm", "leuchtturm", "aussichtsturm", "fernsehturm" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "historic_memorial_plaque",
+          "label_de": "Gedenktafel / Stolperstein",
+          "label_en": "Memorial plaque",
+          "tags": [ { "element": "nwr", "key": "historic", "op": "=", "value": "memorial" } ],
+          "synonyms": [ "stolperstein", "gedenktafel", "plakette" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "historic_city_gate",
+          "label_de": "Stadttor",
+          "label_en": "City gate",
+          "tags": [ { "element": "nwr", "key": "historic", "op": "=", "value": "city_gate" } ],
+          "synonyms": [ "stadttor", "tor" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "historic_wayside_cross",
+          "label_de": "Wegkreuz / Bildstock",
+          "label_en": "Wayside cross / shrine",
+          "tags": [ { "element": "nwr", "key": "historic", "op": "~", "value": "^(wayside_cross|wayside_shrine)$" } ],
+          "synonyms": [ "wegkreuz", "bildstock", "marterl" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "exhibition_centre",
+          "label_de": "Messegelände",
+          "label_en": "Exhibition centre",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "exhibition_centre" } ],
+          "synonyms": [ "messe", "kongresszentrum" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "events_venue",
+          "label_de": "Veranstaltungsort",
+          "label_en": "Events venue",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "events_venue" } ],
+          "synonyms": [ "veranstaltungsort", "eventlocation", "saal" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "conference_centre",
+          "label_de": "Konferenzzentrum",
+          "label_en": "Conference centre",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "conference_centre" } ],
+          "synonyms": [ "konferenzzentrum", "tagung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "studio",
+          "label_de": "Studio (Radio / TV)",
+          "label_en": "Studio",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "studio" } ],
+          "synonyms": [ "studio", "rundfunk", "tonstudio" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "language_school",
+          "label_de": "Sprachschule",
+          "label_en": "Language school",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "language_school" } ],
+          "synonyms": [ "sprachschule" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "driving_school",
+          "label_de": "Fahrschule",
+          "label_en": "Driving school",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "driving_school" } ],
+          "synonyms": [ "fahrschule" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "prep_school",
+          "label_de": "Nachhilfe / VHS",
+          "label_en": "Prep school / adult education",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "~", "value": "^(prep_school|training)$" } ],
+          "synonyms": [ "nachhilfe", "vhs", "volkshochschule", "weiterbildung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    },
+    {
+      "id": "leisure_nature",
+      "label_de": "Freizeit & Natur",
+      "label_en": "Leisure & nature",
+      "categories": [
+        {
+          "id": "sports_centre",
+          "label_de": "Sportzentrum",
+          "label_en": "Sports centre",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "sports_centre" } ],
+          "synonyms": [ "sportzentrum", "sporthalle" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "fitness_centre",
+          "label_de": "Fitnessstudio",
+          "label_en": "Fitness centre",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "fitness_centre" } ],
+          "synonyms": [ "fitnessstudio", "gym", "fitnessclub" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "playground",
+          "label_de": "Spielplatz",
+          "label_en": "Playground",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "playground" } ],
+          "synonyms": [ "spielplatz", "kinderspielplatz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "swimming_pool",
+          "label_de": "Schwimmbad",
+          "label_en": "Swimming pool",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "~", "value": "^(swimming_pool|water_park)$" } ],
+          "synonyms": [ "schwimmbad", "freibad", "hallenbad", "pool" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "pitch",
+          "label_de": "Sportplatz",
+          "label_en": "Pitch",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "pitch" } ],
+          "synonyms": [ "sportplatz", "bolzplatz", "fußballplatz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "park",
+          "label_de": "Park",
+          "label_en": "Park",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "park" } ],
+          "synonyms": [ "park", "grünanlage" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "garden",
+          "label_de": "Garten",
+          "label_en": "Garden",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "garden" } ],
+          "synonyms": [ "garten", "botanischer_garten", "schrebergarten" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "stadium",
+          "label_de": "Stadion",
+          "label_en": "Stadium",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "stadium" } ],
+          "synonyms": [ "stadion", "arena" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "sauna",
+          "label_de": "Sauna",
+          "label_en": "Sauna",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "sauna" } ],
+          "synonyms": [ "sauna", "wellness" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "dog_park",
+          "label_de": "Hundeauslauf",
+          "label_en": "Dog park",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "dog_park" } ],
+          "synonyms": [ "hundeauslauf", "hundewiese" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "nature_reserve",
+          "label_de": "Naturschutzgebiet",
+          "label_en": "Nature reserve",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "nature_reserve" } ],
+          "synonyms": [ "naturschutzgebiet", "nsg" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "natural_peak",
+          "label_de": "Gipfel",
+          "label_en": "Peak",
+          "tags": [ { "element": "node", "key": "natural", "op": "=", "value": "peak" } ],
+          "synonyms": [ "gipfel", "berg", "spitze" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "natural_spring",
+          "label_de": "Quelle",
+          "label_en": "Spring",
+          "tags": [ { "element": "node", "key": "natural", "op": "=", "value": "spring" } ],
+          "synonyms": [ "quelle" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "natural_tree",
+          "label_de": "Baum (Einzelbaum)",
+          "label_en": "Tree",
+          "tags": [ { "element": "node", "key": "natural", "op": "=", "value": "tree" } ],
+          "synonyms": [ "baum", "einzelbaum", "naturdenkmal" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "picnic_site",
+          "label_de": "Picknickplatz",
+          "label_en": "Picnic site",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "picnic_site" } ],
+          "synonyms": [ "picknick", "rastplatz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "golf_course",
+          "label_de": "Golfplatz",
+          "label_en": "Golf course",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "golf_course" } ],
+          "synonyms": [ "golfplatz", "golf" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "marina",
+          "label_de": "Yachthafen / Marina",
+          "label_en": "Marina",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "marina" } ],
+          "synonyms": [ "marina", "yachthafen", "bootshafen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "ice_rink",
+          "label_de": "Eisbahn",
+          "label_en": "Ice rink",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "ice_rink" } ],
+          "synonyms": [ "eisbahn", "schlittschuh" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "track",
+          "label_de": "Laufbahn / Rennstrecke",
+          "label_en": "Track",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "track" } ],
+          "synonyms": [ "laufbahn", "tartanbahn", "rennstrecke" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "miniature_golf",
+          "label_de": "Minigolf",
+          "label_en": "Miniature golf",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "miniature_golf" } ],
+          "synonyms": [ "minigolf" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bowling_alley",
+          "label_de": "Bowlingbahn",
+          "label_en": "Bowling alley",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "bowling_alley" } ],
+          "synonyms": [ "bowling", "kegelbahn" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "water_park",
+          "label_de": "Erlebnisbad",
+          "label_en": "Water park",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "water_park" } ],
+          "synonyms": [ "erlebnisbad", "spaßbad", "wasserpark" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "theme_park",
+          "label_de": "Freizeitpark",
+          "label_en": "Theme park",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "theme_park" } ],
+          "synonyms": [ "freizeitpark", "vergnügungspark" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "zoo",
+          "label_de": "Zoo / Tierpark",
+          "label_en": "Zoo",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "zoo" } ],
+          "synonyms": [ "zoo", "tierpark", "tiergarten" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "camp_pitch_leisure",
+          "label_de": "Beachvolleyball / Boulebahn",
+          "label_en": "Outdoor leisure pitch",
+          "tags": [ { "element": "nwr", "key": "leisure", "op": "~", "value": "^(beach_resort|bandstand|firepit)$" } ],
+          "synonyms": [ "strandbad", "feuerstelle" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "natural_water",
+          "label_de": "See / Teich",
+          "label_en": "Water body",
+          "tags": [ { "element": "nwr", "key": "natural", "op": "~", "value": "^(water|beach)$" } ],
+          "synonyms": [ "see", "teich", "strand", "badesee" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "natural_cave_entrance",
+          "label_de": "Höhleneingang",
+          "label_en": "Cave entrance",
+          "tags": [ { "element": "node", "key": "natural", "op": "=", "value": "cave_entrance" } ],
+          "synonyms": [ "höhle", "höhleneingang" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "wilderness_hut",
+          "label_de": "Schutzhütte (Wandern)",
+          "label_en": "Wilderness hut",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "alpine_hut" } ],
+          "synonyms": [ "berghütte", "alpenvereinshütte", "schutzhütte" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    },
+    {
+      "id": "public_comfort",
+      "label_de": "Öffentlich & Komfort",
+      "label_en": "Public & comfort",
+      "categories": [
+        {
+          "id": "toilets",
+          "label_de": "Öffentliche Toilette",
+          "label_en": "Toilets",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "toilets" } ],
+          "synonyms": [ "toilette", "wc", "klo" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "drinking_water",
+          "label_de": "Trinkwasserstelle",
+          "label_en": "Drinking water",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "drinking_water" } ],
+          "synonyms": [ "trinkwasser", "wasserspender", "brunnen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bench",
+          "label_de": "Sitzbank",
+          "label_en": "Bench",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bench" } ],
+          "synonyms": [ "bank", "sitzbank", "ruhebank" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "fountain",
+          "label_de": "Springbrunnen",
+          "label_en": "Fountain",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "fountain" } ],
+          "synonyms": [ "springbrunnen", "fontäne", "wasserspiel" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "shelter",
+          "label_de": "Unterstand / Schutzhütte",
+          "label_en": "Shelter",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "shelter" } ],
+          "synonyms": [ "unterstand", "schutzhütte", "wartehäuschen" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "waste_basket",
+          "label_de": "Abfalleimer",
+          "label_en": "Waste basket",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "waste_basket" } ],
+          "synonyms": [ "abfalleimer", "mülleimer", "papierkorb" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "recycling",
+          "label_de": "Wertstoffcontainer",
+          "label_en": "Recycling",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "recycling" } ],
+          "synonyms": [ "recycling", "altglas", "wertstoff", "container" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "townhall",
+          "label_de": "Rathaus",
+          "label_en": "Town hall",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "townhall" } ],
+          "synonyms": [ "rathaus", "bürgeramt", "gemeindeamt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "police",
+          "label_de": "Polizei",
+          "label_en": "Police",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "police" } ],
+          "synonyms": [ "polizei", "revier", "wache" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "fire_station",
+          "label_de": "Feuerwehr",
+          "label_en": "Fire station",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "fire_station" } ],
+          "synonyms": [ "feuerwehr", "feuerwache" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "courthouse",
+          "label_de": "Gericht",
+          "label_en": "Courthouse",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "courthouse" } ],
+          "synonyms": [ "gericht", "amtsgericht", "justiz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "community_centre",
+          "label_de": "Gemeindezentrum / Bürgerhaus",
+          "label_en": "Community centre",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "community_centre" } ],
+          "synonyms": [ "gemeindezentrum", "bürgerhaus", "nachbarschaftshaus" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "social_facility",
+          "label_de": "Soziale Einrichtung",
+          "label_en": "Social facility",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "social_facility" } ],
+          "synonyms": [ "tafel", "obdachlosenhilfe", "sozialamt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "post_box",
+          "label_de": "Briefkasten",
+          "label_en": "Post box",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "post_box" } ],
+          "synonyms": [ "briefkasten" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "telephone",
+          "label_de": "Telefonzelle",
+          "label_en": "Telephone",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "telephone" } ],
+          "synonyms": [ "telefonzelle", "telefon" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "clock",
+          "label_de": "Öffentliche Uhr",
+          "label_en": "Clock",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "clock" } ],
+          "synonyms": [ "uhr", "stadtuhr" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "bbq",
+          "label_de": "Grillplatz",
+          "label_en": "BBQ",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "bbq" } ],
+          "synonyms": [ "grill", "grillplatz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "shower",
+          "label_de": "Dusche",
+          "label_en": "Shower",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "shower" } ],
+          "synonyms": [ "dusche" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "baby_hatch_changing",
+          "label_de": "Wickelraum",
+          "label_en": "Baby changing",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "baby_hatch" } ],
+          "synonyms": [ "wickelraum", "babyklappe" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "public_bookcase",
+          "label_de": "Öffentlicher Bücherschrank",
+          "label_en": "Public bookcase",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "public_bookcase" } ],
+          "synonyms": [ "bücherschrank", "tauschbox" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "prison",
+          "label_de": "Justizvollzugsanstalt",
+          "label_en": "Prison",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "prison" } ],
+          "synonyms": [ "gefängnis", "jva", "haftanstalt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "ranger_station",
+          "label_de": "Försterei / Ranger-Station",
+          "label_en": "Ranger station",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "ranger_station" } ],
+          "synonyms": [ "ranger", "försterei", "waldhüter" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "emergency_phone",
+          "label_de": "Notrufsäule",
+          "label_en": "Emergency phone",
+          "tags": [ { "element": "nwr", "key": "emergency", "op": "=", "value": "phone" } ],
+          "synonyms": [ "notruf", "notrufsäule" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "fire_hydrant",
+          "label_de": "Hydrant",
+          "label_en": "Fire hydrant",
+          "tags": [ { "element": "nwr", "key": "emergency", "op": "=", "value": "fire_hydrant" } ],
+          "synonyms": [ "hydrant", "löschwasser" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "luggage_locker",
+          "label_de": "Schließfach",
+          "label_en": "Luggage locker",
+          "tags": [ { "element": "nwr", "key": "amenity", "op": "=", "value": "luggage_locker" } ],
+          "synonyms": [ "schließfach", "gepäckaufbewahrung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    },
+    {
+      "id": "business_lodging",
+      "label_de": "Wirtschaft & Unterkunft",
+      "label_en": "Business & lodging",
+      "categories": [
+        {
+          "id": "office_company",
+          "label_de": "Firma / Unternehmen",
+          "label_en": "Company office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "company" } ],
+          "synonyms": [ "firma", "unternehmen", "büro" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_lawyer",
+          "label_de": "Anwaltskanzlei",
+          "label_en": "Lawyer",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "lawyer" } ],
+          "synonyms": [ "anwalt", "kanzlei", "rechtsanwalt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_tax_advisor",
+          "label_de": "Steuerberatung",
+          "label_en": "Tax advisor",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "tax_advisor" } ],
+          "synonyms": [ "steuerberater", "steuerkanzlei" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_it",
+          "label_de": "IT-Unternehmen",
+          "label_en": "IT office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "it" } ],
+          "synonyms": [ "it", "software", "edv" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_government",
+          "label_de": "Behörde / Amt",
+          "label_en": "Government office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "government" } ],
+          "synonyms": [ "behörde", "amt", "verwaltung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_insurance",
+          "label_de": "Versicherung",
+          "label_en": "Insurance office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "insurance" } ],
+          "synonyms": [ "versicherung", "versicherungsbüro" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_estate_agent",
+          "label_de": "Immobilienmakler",
+          "label_en": "Estate agent",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "estate_agent" } ],
+          "synonyms": [ "immobilien", "makler", "immobilienbüro" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_financial",
+          "label_de": "Finanzdienstleister",
+          "label_en": "Financial office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "financial" } ],
+          "synonyms": [ "finanzberatung", "finanzdienstleister" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_coworking",
+          "label_de": "Coworking-Space",
+          "label_en": "Coworking space",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "coworking" } ],
+          "synonyms": [ "coworking", "büro_gemeinschaft" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_architect",
+          "label_de": "Architekturbüro",
+          "label_en": "Architect office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "architect" } ],
+          "synonyms": [ "architekt", "architekturbüro" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_electrician",
+          "label_de": "Elektriker",
+          "label_en": "Electrician",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "=", "value": "electrician" } ],
+          "synonyms": [ "elektriker", "elektroinstallateur" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_plumber",
+          "label_de": "Klempner / Sanitär",
+          "label_en": "Plumber",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "=", "value": "plumber" } ],
+          "synonyms": [ "klempner", "sanitär", "installateur" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_carpenter",
+          "label_de": "Tischler / Schreiner",
+          "label_en": "Carpenter",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "~", "value": "^(carpenter|joiner)$" } ],
+          "synonyms": [ "tischler", "schreiner", "zimmerer" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_painter",
+          "label_de": "Maler / Lackierer",
+          "label_en": "Painter",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "=", "value": "painter" } ],
+          "synonyms": [ "maler", "lackierer", "malerbetrieb" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_general",
+          "label_de": "Handwerksbetrieb (allgemein)",
+          "label_en": "Craft (general)",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "~", "value": "^(tiler|roofer|gardener|locksmith|metal_construction|stonemason|shoemaker|tailor)$" } ],
+          "synonyms": [ "handwerk", "betrieb", "gewerk" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "hotel",
+          "label_de": "Hotel",
+          "label_en": "Hotel",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "hotel" } ],
+          "synonyms": [ "hotel", "übernachtung" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "guest_house",
+          "label_de": "Pension / Gästehaus",
+          "label_en": "Guest house",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "guest_house" } ],
+          "synonyms": [ "pension", "gästehaus", "fremdenzimmer" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "hostel",
+          "label_de": "Hostel / Jugendherberge",
+          "label_en": "Hostel",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "~", "value": "^(hostel|wilderness_hut)$" } ],
+          "synonyms": [ "hostel", "jugendherberge", "backpacker" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "apartment",
+          "label_de": "Ferienwohnung",
+          "label_en": "Apartment",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "apartment" } ],
+          "synonyms": [ "ferienwohnung", "fewo", "apartment" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "motel",
+          "label_de": "Motel",
+          "label_en": "Motel",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "motel" } ],
+          "synonyms": [ "motel" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "camp_site",
+          "label_de": "Campingplatz",
+          "label_en": "Camp site",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "camp_site" } ],
+          "synonyms": [ "campingplatz", "camping", "zeltplatz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "chalet",
+          "label_de": "Ferienhaus / Chalet",
+          "label_en": "Chalet",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "chalet" } ],
+          "synonyms": [ "ferienhaus", "chalet", "hütte" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "caravan_site",
+          "label_de": "Wohnmobilstellplatz",
+          "label_en": "Caravan site",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "caravan_site" } ],
+          "synonyms": [ "wohnmobil", "stellplatz", "caravan" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_employment_agency",
+          "label_de": "Arbeitsagentur / Jobcenter",
+          "label_en": "Employment agency",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "employment_agency" } ],
+          "synonyms": [ "arbeitsagentur", "jobcenter", "arbeitsamt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_ngo",
+          "label_de": "Nichtregierungsorganisation",
+          "label_en": "NGO office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "~", "value": "^(ngo|association|charity)$" } ],
+          "synonyms": [ "ngo", "verein", "verband" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_notary",
+          "label_de": "Notar",
+          "label_en": "Notary",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "notary" } ],
+          "synonyms": [ "notar", "notariat" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_advertising_agency",
+          "label_de": "Werbeagentur",
+          "label_en": "Advertising agency",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "advertising_agency" } ],
+          "synonyms": [ "werbeagentur", "agentur" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_engineer",
+          "label_de": "Ingenieurbüro",
+          "label_en": "Engineering office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "engineer" } ],
+          "synonyms": [ "ingenieurbüro", "planungsbüro" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_research",
+          "label_de": "Forschungseinrichtung",
+          "label_en": "Research office",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "research" } ],
+          "synonyms": [ "forschung", "institut" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "office_educational_institution",
+          "label_de": "Bildungsträger",
+          "label_en": "Educational institution",
+          "tags": [ { "element": "nwr", "key": "office", "op": "=", "value": "educational_institution" } ],
+          "synonyms": [ "bildungsträger", "akademie" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_baker_craft",
+          "label_de": "Bäckerei (Handwerk)",
+          "label_en": "Craft bakery",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "~", "value": "^(bakery|confectionery|brewery|winery)$" } ],
+          "synonyms": [ "handwerksbäcker", "brauerei", "weingut" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_photographer",
+          "label_de": "Fotograf",
+          "label_en": "Photographer",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "=", "value": "photographer" } ],
+          "synonyms": [ "fotograf", "fotostudio" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "craft_dressmaker",
+          "label_de": "Schneiderei / Änderungen",
+          "label_en": "Dressmaker / tailor",
+          "tags": [ { "element": "nwr", "key": "craft", "op": "~", "value": "^(dressmaker|tailor|sewing)$" } ],
+          "synonyms": [ "schneiderei", "änderungsschneiderei", "näherei" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "tourism_information",
+          "label_de": "Touristeninformation",
+          "label_en": "Tourist information",
+          "tags": [ { "element": "nwr", "key": "tourism", "op": "=", "value": "information" } ],
+          "synonyms": [ "touristinfo", "info", "i-punkt" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+    "$meta": {
+        "version": "1.0.0",
+        "source": "OSM Map Features + Geofabrik regional taginfo (DE/Berlin); ÖPNV template live-verified against overpass-api.de (Memo 100 R16)",
+        "licence": "ODbL",
+        "note": "Pre-built combined selections. Each selection's clauses are rendered into ONE Overpass union query (around: or bbox family) so that one selection = one API slot. Tag gotchas are baked in."
+    },
+    "selections": {
+        "public_transport": {
+            "label_de": "ÖPNV & Mobilität",
+            "label_en": "Public transport & mobility",
+            "description": "Bus, tram, subway/train stations and bike rental around a point. S-Bahn is not cleanly separable (folded into station|halt) except Berlin/Hamburg; stop_position is intentionally excluded.",
+            "clauses": [
+                { "element": "node", "key": "highway", "op": "=", "value": "bus_stop" },
+                { "element": "node", "key": "railway", "op": "=", "value": "tram_stop" },
+                { "element": "node", "key": "railway", "op": "~", "value": "^(station|halt)$" },
+                { "element": "nwr", "key": "station", "op": "~", "value": "^(subway|light_rail)$" },
+                { "element": "nwr", "key": "amenity", "op": "=", "value": "bicycle_rental" }
+            ]
+        },
+        "daily_shopping": {
+            "label_de": "Täglicher Einkauf & Geld",
+            "label_en": "Daily shopping & money",
+            "description": "Everyday supply: groceries, Späti, bakery/butcher, Drogerie (chemist, NOT pharmacy), plus bank/ATM/post/parcel locker.",
+            "clauses": [
+                { "element": "nwr", "key": "shop", "op": "~", "value": "^(supermarket|convenience|kiosk|bakery|butcher|chemist|greengrocer)$" },
+                { "element": "nwr", "key": "amenity", "op": "~", "value": "^(bank|atm|post_office|parcel_locker)$" }
+            ]
+        },
+        "food_drink": {
+            "label_de": "Essen & Trinken",
+            "label_en": "Food & drink",
+            "description": "Restaurants, fast food (incl. Döner), cafés, pubs, bars, ice cream and bakeries/confectioneries.",
+            "clauses": [
+                { "element": "nwr", "key": "amenity", "op": "~", "value": "^(restaurant|fast_food|cafe|pub|bar|biergarten|ice_cream)$" },
+                { "element": "nwr", "key": "shop", "op": "~", "value": "^(bakery|confectionery)$" }
+            ]
+        },
+        "health": {
+            "label_de": "Gesundheit",
+            "label_en": "Health",
+            "description": "Pharmacy (Apotheke, NOT Drogerie), hospital, clinic, doctors (plural tag), dentist, plus the healthcare key.",
+            "clauses": [
+                { "element": "nwr", "key": "amenity", "op": "~", "value": "^(pharmacy|hospital|clinic|doctors|dentist)$" },
+                { "element": "nwr", "key": "healthcare", "op": "~", "value": "." }
+            ]
+        },
+        "culture": {
+            "label_de": "Kultur & Sehenswertes",
+            "label_en": "Culture & sights",
+            "description": "Museums, galleries, attractions, artworks, theatres, cinemas, arts centres, libraries, places of worship and historic features.",
+            "clauses": [
+                { "element": "nwr", "key": "tourism", "op": "~", "value": "^(museum|gallery|attraction|artwork|viewpoint)$" },
+                { "element": "nwr", "key": "amenity", "op": "~", "value": "^(theatre|cinema|arts_centre|library|place_of_worship)$" },
+                { "element": "nwr", "key": "historic", "op": "~", "value": "." }
+            ]
+        }
+    }
+}

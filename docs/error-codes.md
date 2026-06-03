@@ -1,0 +1,59 @@
+# OVP / Geo-Overpass Error Codes
+
+Format: `PREFIX-NNN` (or `PREFIX-<HTTP>`). Every code is thrown as an `Error`
+with the code as the message prefix. Severity: all are ERROR (the method aborts).
+
+## Engine — `OverpassClient` (`OVP-CLIENT-*`)
+
+| Code | Meaning |
+|------|---------|
+| `OVP-CLIENT-001` | `ql` must be a non-empty string |
+| `OVP-CLIENT-406` | Overpass rejected the request (missing/invalid User-Agent) |
+| `OVP-CLIENT-429` | Rate limit / gateway timeout (HTTP 429/504) after retries |
+| `OVP-CLIENT-HTTP` | Other non-2xx HTTP status from Overpass |
+
+## Query Builder — `OverpassQueryBuilder` (`QB-*`)
+
+| Code | Meaning |
+|------|---------|
+| `QB-001` | Invalid element (allowed: node, way, relation, nwr) |
+| `QB-002` | Invalid op (allowed: `=` or `~`) |
+| `QB-003` | Unsafe tag key (injection guard) |
+| `QB-004` | Unsafe tag value (injection guard) |
+| `QB-005` | Clauses must be a non-empty array |
+
+## Catalog — `CategoryCatalog` (`CAT-*`)
+
+| Code | Meaning |
+|------|---------|
+| `CAT-001` | `categories` must be a non-empty array |
+| `CAT-002` | Unknown category id(s) — no silent skip |
+
+## Selections — `SelectionRegistry` (`SEL-*`)
+
+| Code | Meaning |
+|------|---------|
+| `SEL-001` | Unknown selection id |
+
+## Normalizer — `FeatureNormalizer` (`NORM-*`)
+
+| Code | Meaning |
+|------|---------|
+| `NORM-001` | `elements` must be an array |
+| `NORM-002` | `licence` (attribution) is required — no feature ships without it |
+
+## Methods — `OverpassDefaultMethods` (`ODM-*`, `ODM-QL-*`)
+
+| Code | Meaning |
+|------|---------|
+| `ODM-001` | `key` is required (byType) |
+| `ODM-002` | `value` is required (byType) |
+| `ODM-003` | discoverCategories: provide exactly one of point or bbox (no silent default) |
+| `ODM-QL-001` | runOverpassQL: query must be a non-empty string |
+| `ODM-QL-002` | runOverpassQL: only `[out:json]` is allowed |
+| `ODM-QL-003` | runOverpassQL: query must contain a filter (tag/around/bbox/area) |
+
+## Adding new codes
+
+Pick the right prefix, use the next free number, document it here in the same
+turn the code is introduced.

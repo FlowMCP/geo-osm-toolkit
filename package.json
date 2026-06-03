@@ -1,0 +1,29 @@
+{
+    "name": "geo-overpass-toolkit",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "FlowMCP add-on: query OpenStreetMap via the Overpass API as a Live-Query data source (HTTP per call + cache), with curated multi-key categories, pre-built combined selections, and reusable spatial methods (nearPoint, inBoundingBox, byType, discoverCategories, nearestAddress, runOverpassQL)",
+    "main": "src/index.mjs",
+    "license": "MIT",
+    "author": "FlowMCP",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/FlowMCP/geo-overpass-toolkit.git"
+    },
+    "bugs": {
+        "url": "https://github.com/FlowMCP/geo-overpass-toolkit/issues"
+    },
+    "homepage": "https://github.com/FlowMCP/geo-overpass-toolkit#readme",
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "scripts": {
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --passWithNoTests",
+        "test:coverage:src": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --passWithNoTests",
+        "test:live": "node tests/integration/live-overpass.mjs"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.0",
+        "jest": "^30.0.0"
+    }
+}
