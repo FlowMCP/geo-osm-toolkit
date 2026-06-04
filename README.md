@@ -3,6 +3,8 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
+**Version:** 0.1.0
+
 FlowMCP add-on for the **OpenStreetMap Overpass API** as a **Live-Query** data
 source. Unlike the In-Memory add-ons (`geojson` / `csv-tsv`) and the sealed-SQLite
 `gtfs` add-on, this add-on issues one HTTP request per call (with a response
