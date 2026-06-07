@@ -1168,6 +1168,15 @@
           "in_wiki": true
         },
         {
+          "id": "graffiti_mural",
+          "label_de": "Graffiti / Wandbild",
+          "label_en": "Graffiti / mural",
+          "tags": [ { "element": "nwr", "key": "artwork_type", "op": "~", "value": "^(graffiti|mural|street_art)$" } ],
+          "synonyms": [ "graffiti", "mural", "wandbild", "street art", "streetart" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
           "id": "viewpoint",
           "label_de": "Aussichtspunkt",
           "label_en": "Viewpoint",
@@ -1321,6 +1330,15 @@
           "in_wiki": true
         },
         {
+          "id": "stolperstein",
+          "label_de": "Stolperstein",
+          "label_en": "Stolperstein",
+          "tags": [ { "element": "nwr", "key": "memorial", "op": "=", "value": "stolperstein" } ],
+          "synonyms": [ "stolperstein", "stolpersteine", "gedenkstein" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
           "id": "historic_city_gate",
           "label_de": "Stadttor",
           "label_en": "City gate",
@@ -1450,6 +1468,24 @@
           "label_en": "Pitch",
           "tags": [ { "element": "nwr", "key": "leisure", "op": "=", "value": "pitch" } ],
           "synonyms": [ "sportplatz", "bolzplatz", "fußballplatz" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "basketball_court",
+          "label_de": "Basketballplatz",
+          "label_en": "Basketball court",
+          "tags": [ { "element": "nwr", "key": "sport", "op": "=", "value": "basketball" } ],
+          "synonyms": [ "basketball", "basketballplatz", "streetball", "korb" ],
+          "approx_count_de": null,
+          "in_wiki": true
+        },
+        {
+          "id": "table_tennis",
+          "label_de": "Tischtennisplatte",
+          "label_en": "Table tennis table",
+          "tags": [ { "element": "nwr", "key": "sport", "op": "=", "value": "table_tennis" } ],
+          "synonyms": [ "tischtennis", "tischtennisplatte", "ping pong", "pingpong" ],
           "approx_count_de": null,
           "in_wiki": true
         },
