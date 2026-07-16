@@ -29,8 +29,13 @@ import time
 import quackosm as q
 
 
-# Broad POI coverage (over-fetch > under-fetch, Memo 100 R16). value True = any
-# value for that key. keep_all_tags keeps every tag on the feature regardless.
+# POI coverage for "what is around me" (value True = any value for that key;
+# keep_all_tags keeps every tag on the matched feature regardless). Deliberately
+# EXCLUDES natural=* and man_made=* : at country scale these are dominated by
+# millions of natural=tree / man_made=* clutter that explode the geometry
+# working set (Memo 155: they made the Germany bake spill/OOM and run for hours).
+# Every real POI category the geo provider serves is here; add specific
+# natural/man_made VALUES back later if a use case needs them.
 POI_TAGS = {
     "amenity": True,
     "shop": True,
@@ -43,8 +48,6 @@ POI_TAGS = {
     "highway": ["bus_stop", "platform", "services", "rest_area"],
     "historic": True,
     "emergency": True,
-    "man_made": True,
-    "natural": True,
 }
 
 BOUNDARY_TAGS = {"boundary": ["administrative"]}
