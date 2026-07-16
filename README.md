@@ -1,14 +1,21 @@
-# geo-overpass-toolkit
+# geo-osm-toolkit
 
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 **Version:** 0.1.0
 
-FlowMCP add-on for the **OpenStreetMap Overpass API** as a **Live-Query** data
-source. Unlike the In-Memory add-ons (`geojson` / `csv-tsv`) and the sealed-SQLite
-`gtfs` add-on, this add-on issues one HTTP request per call (with a response
-cache) and answers the question *"where am I, what is around me?"*.
+FlowMCP add-on for **OpenStreetMap**, with **two backends under one roof**:
+
+- **Backend A — live Overpass API** (`Overpass*` / `FlowMcpAdapter`): one HTTP
+  request per call (with a response cache), curated categories/selections, keyless.
+- **Backend B — local DuckDB** (`OsmDuckConverter` / `OsmDuckQuery`): a native
+  `.duckdb` (+ persisted RTREE) baked once from a Geofabrik extract, for unlimited
+  server-less offline spatial queries. See [DuckDB backend](#duckdb-backend-local).
+
+Both answer *"where am I, what is around me?"*. Unlike the In-Memory add-ons
+(`geojson` / `csv-tsv`) and the sealed-SQLite `gtfs` add-on, Backend A is
+Live-Query; Backend B is a cold, indexed local snapshot.
 
 It shares the common geo method family — `nearPoint`, `inBoundingBox`, `byType`
 — and adds three Overpass-specific methods: `discoverCategories`,
@@ -23,7 +30,7 @@ It shares the common geo method family — `nearPoint`, `inBoundingBox`, `byType
 ## Install
 
 ```bash
-npm install github:FlowMCP/geo-overpass-toolkit
+npm install github:FlowMCP/geo-osm-toolkit
 ```
 
 ## Query
@@ -33,7 +40,7 @@ Two selectors, never both, never neither (no silent default): a pre-built
 union query (one API slot).
 
 ```js
-import { OverpassDefaultMethods } from 'geo-overpass-toolkit'
+import { OverpassDefaultMethods } from 'geo-osm-toolkit'
 
 // Pre-built selection (gotchas baked in)
 const transit = await OverpassDefaultMethods.nearPoint( {
@@ -71,11 +78,53 @@ coordinates `[lon, lat]`) with anchor fields `osm_id`, `name`, `category`,
 ## FlowMCP integration
 
 ```js
-import { FlowMcpAdapter } from 'geo-overpass-toolkit'
+import { FlowMcpAdapter } from 'geo-osm-toolkit'
 
 const { tools } = FlowMcpAdapter.buildToolDefinitions( { namespace: 'geo-overpass' } )
 const result = await FlowMcpAdapter.executeMethod( { method: 'nearPoint', params: { /* … */ } } )
 ```
+
+## DuckDB backend (local)
+
+Backend B (Memo 155) is a **server-less, offline** OSM query path: a Geofabrik
+extract is baked once into a native `.duckdb` with a **persisted RTREE** index
+(the whole reason to bake — the RTREE only exists on native tables, ~21× on
+selective spatial queries; not "smaller memory"). It answers *"what is around
+me"* from a cold local snapshot, with no rate limits.
+
+**Dependencies** (both optional peers — the live Overpass path works without them):
+
+- `@duckdb/node-api` (npm) — the DuckDB driver, injected by the schema (DI).
+- QuackOSM (Python) — reconstructs node→way→polygon geometry during the bake.
+
+**Bake** (`scripts/build-db.mjs`, env-var driven — never argv):
+
+```bash
+OSM_PBF=/path/germany-latest.osm.pbf \
+OSM_PY=/path/venv/bin/python \
+OSM_DB="$HOME/.flowmcp/data/osm/osm.duckdb" \
+OSM_SCRATCH=/path/scratch \
+node scripts/build-db.mjs
+```
+
+It runs QuackOSM (`scripts/osm_export.py`) → GeoParquet (POI + admin polygons) →
+native `.duckdb` (+RTREE + `meta.buildDate`) → **atomic swap** onto `OSM_DB`.
+
+**Query** — every method takes an already-open DuckDB connection (DI):
+
+```js
+import { OsmDuckQuery } from 'geo-osm-toolkit'
+
+// index-correct radius: RTREE envelope prefilter + exact ST_Distance_Sphere
+const { results } = await OsmDuckQuery.nearPoint( { connection, lat, lon, radiusMeters, limit } )
+await OsmDuckQuery.byType( { connection, lat, lon, radiusMeters, key: 'amenity', value: 'pharmacy' } )
+await OsmDuckQuery.isIn( { connection, lat, lon } )   // enclosing admin boundaries
+await OsmDuckQuery.health( { connection } )            // counts + buildDate + spatial probe
+```
+
+**Refresh** — the extract is deliberately frozen; "upgrading" is a periodic full
+re-bake with an atomic swap (see the `osm-refresh` skill). The `geoOsmHealth`
+tool's staleness signal (`GEO-OSM-HEALTH-005`) is *when*; the skill is *how*.
 
 ## Over-fetch > under-fetch (Memo 100 R16)
 
@@ -92,9 +141,11 @@ separable outside Berlin/Hamburg); `stop_position` is never exposed.
 
 ## Error Codes
 
-See [docs/error-codes.md](./docs/error-codes.md). Prefixes: `OVP-CLIENT-*`
+See [docs/error-codes.md](./docs/error-codes.md). Overpass prefixes: `OVP-CLIENT-*`
 (engine), `QB-*` (query builder), `CAT-*` (catalog), `SEL-*` (selections),
-`NORM-*` (normalizer), `ODM-*` / `ODM-QL-*` (methods / raw-query guards).
+`NORM-*` (normalizer), `ODM-*` / `ODM-QL-*` (methods / raw-query guards). DuckDB
+backend prefixes: `OSM-CONV-*` (converter), `OSM-QUERY-*` (query), `OSM-BUILD-*`
+(build script), `OSM-EXPORT-*` (QuackOSM export).
 
 ## Data policy & attribution
 
@@ -107,6 +158,7 @@ All results carry the live ODbL attribution from the Overpass response in
 npm test                  # jest unit suite (no network)
 npm run test:coverage:src # coverage (>=80% enforced)
 npm run test:live         # live integration against overpass-api.de
+npm run test:osm          # DuckDB backend integration (needs @duckdb/node-api)
 ```
 
 ## License

@@ -6,6 +6,12 @@ coverage/
 *.db-shm
 *.db-wal
 *.log
+
+# Backend B (Memo 155) baked artifacts — never committed (live on the SSD)
+*.duckdb
+*.duckdb.wal
+*.duckdb.building
+*.parquet
 tests/manual/data/
 
 # Synthetic GeoJSON fixture build artifact (explicit for readability;

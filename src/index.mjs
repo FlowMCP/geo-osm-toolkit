@@ -11,3 +11,9 @@ export { FeatureNormalizer } from './converters/overpass/FeatureNormalizer.mjs'
 // FlowMCP Consumer API (Live-Query mode — Memo 100)
 export { OverpassDefaultMethods } from './converters/overpass/OverpassDefaultMethods.mjs'
 export { FlowMcpAdapter } from './adapters/FlowMcpAdapter.mjs'
+
+
+// Backend B — local DuckDB (Memo 155): bake a Geofabrik extract into a native
+// .duckdb (+RTREE) and query it server-less/offline. Driver is injected (DI).
+export { OsmDuckConverter } from './converters/osm-duck/OsmDuckConverter.mjs'
+export { OsmDuckQuery } from './converters/osm-duck/OsmDuckQuery.mjs'

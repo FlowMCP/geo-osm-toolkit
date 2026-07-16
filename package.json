@@ -1,26 +1,35 @@
 {
-    "name": "geo-overpass-toolkit",
-    "version": "0.1.0",
+    "name": "geo-osm-toolkit",
+    "version": "0.2.0",
     "type": "module",
-    "description": "FlowMCP add-on: query OpenStreetMap via the Overpass API as a Live-Query data source (HTTP per call + cache), with curated multi-key categories, pre-built combined selections, and reusable spatial methods (nearPoint, inBoundingBox, byType, discoverCategories, nearestAddress, runOverpassQL)",
+    "description": "FlowMCP add-on: query OpenStreetMap two ways under one roof — (A) the live Overpass API (HTTP per call + cache, curated categories/selections) and (B) a local, server-less DuckDB backend baked from a Geofabrik extract (native .duckdb + persisted RTREE) for unlimited offline spatial queries",
     "main": "src/index.mjs",
     "license": "MIT",
     "author": "FlowMCP",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/FlowMCP/geo-overpass-toolkit.git"
+        "url": "git+https://github.com/FlowMCP/geo-osm-toolkit.git"
     },
     "bugs": {
-        "url": "https://github.com/FlowMCP/geo-overpass-toolkit/issues"
+        "url": "https://github.com/FlowMCP/geo-osm-toolkit/issues"
     },
-    "homepage": "https://github.com/FlowMCP/geo-overpass-toolkit#readme",
+    "homepage": "https://github.com/FlowMCP/geo-osm-toolkit#readme",
     "engines": {
         "node": ">=22.0.0"
     },
     "scripts": {
         "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --passWithNoTests",
         "test:coverage:src": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --passWithNoTests",
-        "test:live": "node tests/integration/live-overpass.mjs"
+        "test:live": "node tests/integration/live-overpass.mjs",
+        "test:osm": "node tests/integration/osm-duck.mjs"
+    },
+    "peerDependencies": {
+        "@duckdb/node-api": ">=1.4.0"
+    },
+    "peerDependenciesMeta": {
+        "@duckdb/node-api": {
+            "optional": true
+        }
     },
     "devDependencies": {
         "@types/node": "^22.10.0",
