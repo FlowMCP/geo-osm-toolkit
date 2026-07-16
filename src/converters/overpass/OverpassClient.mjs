@@ -20,7 +20,7 @@
 
 const DEFAULTS = {
     endpoint: 'https://overpass-api.de/api/interpreter',
-    userAgent: 'geo-overpass-toolkit/0.1.0 (+https://github.com/FlowMCP/geo-overpass-toolkit)',
+    userAgent: 'geo-osm-toolkit/0.2.0 (+https://github.com/FlowMCP/geo-osm-toolkit)',
     minIntervalMs: 1000,
     cacheTtlMs: 300000,
     maxRetries: 1,
