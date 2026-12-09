@@ -17,7 +17,8 @@
 //   OSM_MEMORY_LIMIT  duckdb memory_limit, e.g. 2GB
 //   OSM_THREADS       duckdb threads, e.g. 2
 //   stage:    OSM_PBF (input .osm.pbf), OSM_ROUTE_REGION (e.g. berlin)
-//   assemble: OSM_ROUTE_REGIONS (comma list), OSM_ROUTE_DB, OSM_BUILD_DATE
+//   assemble: OSM_ROUTE_REGIONS (comma list), OSM_ROUTE_DB, OSM_BUILD_DATE,
+//             OSM_ROUTE_PARTITIONS (1 for a city, 32 for Germany: bounds memory)
 
 import { existsSync, mkdirSync, renameSync } from 'node:fs'
 import { dirname } from 'node:path'
@@ -69,6 +70,8 @@ const assemble = async () => {
     const { value: regionList } = requireEnv( { name: 'OSM_ROUTE_REGIONS' } )
     const { value: target } = requireEnv( { name: 'OSM_ROUTE_DB' } )
     const { value: buildDate } = requireEnv( { name: 'OSM_BUILD_DATE' } )
+    const { value: partitionText } = requireEnv( { name: 'OSM_ROUTE_PARTITIONS' } )
+    const partitions = Number( partitionText )
     const regions = regionList.split( ',' ).map( ( r ) => r.trim() ).filter( ( r ) => r.length > 0 )
     const missing = regions
         .flatMap( ( r ) => [ `${stageDir}/ways_${r}.parquet`, `${stageDir}/nodes_${r}.parquet` ] )
@@ -84,8 +87,8 @@ const assemble = async () => {
     const connection = await instance.connect()
     await connection.run( settings )
 
-    const { timings } = await OsmRouteConverter.assemble( { connection, stageDir, buildDate, regions } )
-    timings.forEach( ( { label, seconds } ) => console.log( `STEP ${label} ${seconds}s` ) )
+    const onStep = ( { label, seconds } ) => console.log( `STEP ${label} ${seconds}s` )
+    await OsmRouteConverter.assemble( { connection, stageDir, buildDate, regions, partitions, onStep } )
     const reader = await connection.runAndReadAll( 'SELECT * FROM meta' )
     console.log( 'META', JSON.stringify( reader.getRowObjectsJson()[ 0 ] ) )
     connection.closeSync()

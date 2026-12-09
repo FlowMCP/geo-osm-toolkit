@@ -155,12 +155,14 @@ export OSM_DUCK_MODULE=/path/node_modules/@duckdb/node-api/lib/index.js \
 OSM_ROUTE_STEP=stage OSM_PBF=/path/berlin-latest.osm.pbf OSM_ROUTE_REGION=berlin node scripts/build-route.mjs
 
 # 2. assemble every staged region into the DB (atomic swap, old DB kept as .previous)
-OSM_ROUTE_STEP=assemble OSM_ROUTE_REGIONS=berlin OSM_ROUTE_DB="$HOME/.flowmcp/data/osm/osm-route.duckdb" \
-OSM_BUILD_DATE=2026-07-16 node scripts/build-route.mjs
+OSM_ROUTE_STEP=assemble OSM_ROUTE_REGIONS=berlin OSM_ROUTE_PARTITIONS=1 OSM_BUILD_DATE=2026-07-16 \
+OSM_ROUTE_DB="$HOME/.flowmcp/data/osm/osm-route.duckdb" node scripts/build-route.mjs
 ```
 
 OSM ids are global, so ways crossing a region border join seamlessly when
-several regions are assembled together.
+several regions are assembled together. `OSM_ROUTE_PARTITIONS` bounds memory:
+the edge geometries are built one partition (`way_id % P`) at a time — 1 is
+enough for a city, 32 keeps Germany inside a 2 GB DuckDB cap.
 
 **Query** — one origin, 1..50 targets, one Dijkstra run (minimising time):
 

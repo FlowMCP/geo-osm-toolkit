@@ -47,26 +47,41 @@ describe( 'OsmRouteConverter', () => {
     describe( '.assemble()', () => {
         test( 'runs every step in order and reports timings', async () => {
             const connection = fakeConnection()
-            const { timings } = await OsmRouteConverter.assemble( { connection, stageDir: '/s', buildDate: '2026-07-16', regions: [ 'berlin', 'brandenburg' ] } )
+            const reported = []
+            const { timings } = await OsmRouteConverter.assemble( { connection, stageDir: '/s', buildDate: '2026-07-16', regions: [ 'berlin', 'brandenburg' ], partitions: 2, onStep: ( t ) => reported.push( t.label ) } )
             const labels = timings.map( ( t ) => t.label )
-            expect( labels ).toEqual( [ 'ways', 'coords', 'refs', 'incomplete', 'junctions', 'pieces', 'edges', 'nodes', 'rtree', 'meta', 'cleanup' ] )
+            expect( labels ).toEqual( [ 'ways', 'refs', 'junctions', 'points', 'free-refs', 'edge-table', 'edges-1/2', 'edges-2/2', 'edges', 'nodes', 'rtree', 'meta', 'cleanup' ] )
+            expect( reported ).toEqual( labels )
             expect( connection.seen[ 0 ] ).toContain( "'/s/ways_berlin.parquet', '/s/ways_brandenburg.parquet'" )
             expect( connection.seen[ 0 ] ).toContain( 'PARTITION BY way_id' )
+            expect( connection.seen[ 6 ] ).toContain( 'WHERE part = 0' )
+        } )
+
+        test( 'a single region skips the dedupe work', () => {
+            const { steps } = OsmRouteConverter.assembleSql( { stageDir: '/s', buildDate: 'd', regions: [ 'germany' ], partitions: 1 } )
+            expect( steps[ 0 ].sql ).not.toContain( 'QUALIFY' )
+            expect( steps[ 1 ].sql ).not.toContain( 'DISTINCT' )
+        } )
+
+        test( 'partitions and onStep are required', async () => {
+            expect( () => OsmRouteConverter.assembleSql( { stageDir: '/s', buildDate: 'd', regions: [ 'x' ], partitions: 0 } ) ).toThrow( 'OSM-ROUTE-BUILD-005' )
+            await expect( OsmRouteConverter.assemble( { connection: fakeConnection(), stageDir: '/s', buildDate: 'd', regions: [ 'x' ], partitions: 1 } ) )
+                .rejects.toThrow( 'OSM-ROUTE-BUILD-006' )
         } )
 
         test( 'requires a non-empty region list', async () => {
-            await expect( OsmRouteConverter.assemble( { connection: fakeConnection(), stageDir: '/s', buildDate: 'd', regions: [] } ) )
+            await expect( OsmRouteConverter.assemble( { connection: fakeConnection(), stageDir: '/s', buildDate: 'd', regions: [], partitions: 1, onStep: () => {} } ) )
                 .rejects.toThrow( 'OSM-ROUTE-BUILD-004' )
         } )
 
         test( 'use_sidepath is not treated as a ban', () => {
-            const { steps } = OsmRouteConverter.assembleSql( { stageDir: '/s', buildDate: 'd', regions: [ 'berlin' ] } )
+            const { steps } = OsmRouteConverter.assembleSql( { stageDir: '/s', buildDate: 'd', regions: [ 'berlin' ], partitions: 1 } )
             expect( steps[ 0 ].sql ).not.toContain( 'use_sidepath' )
             expect( steps[ 0 ].sql ).toContain( "'private'" )
         } )
 
         test( 'edges carry bbox columns, Hilbert order and per-direction flags', () => {
-            const { steps } = OsmRouteConverter.assembleSql( { stageDir: '/s', buildDate: 'd', regions: [ 'berlin' ] } )
+            const { steps } = OsmRouteConverter.assembleSql( { stageDir: '/s', buildDate: 'd', regions: [ 'berlin' ], partitions: 1 } )
             const edges = steps.find( ( s ) => s.label === 'edges' ).sql
             expect( edges ).toContain( 'ST_Hilbert' )
             expect( edges ).toContain( 'AS min_lon' )

@@ -81,6 +81,8 @@ Unreachable targets are not errors: they come back as `reachable: false` with a 
 | `OSM-ROUTE-BUILD-002` | A path or build date is empty |
 | `OSM-ROUTE-BUILD-003` | Region name must match `[a-z0-9-]+` |
 | `OSM-ROUTE-BUILD-004` | `regions` must be a non-empty array |
+| `OSM-ROUTE-BUILD-005` | `partitions` must be an integer 1..256 |
+| `OSM-ROUTE-BUILD-006` | `onStep` progress callback must be a function |
 | `OSM-ROUTE-SCRIPT-001` | Required environment variable missing |
 | `OSM-ROUTE-SCRIPT-002` | Input `.osm.pbf` not found |
 | `OSM-ROUTE-SCRIPT-003` | Stage files missing for a region (run step `stage` first) |
