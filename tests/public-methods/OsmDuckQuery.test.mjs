@@ -141,4 +141,20 @@ describe( 'OsmDuckQuery', () => {
             expect( connection.seen[ 0 ] ).toContain( 'FROM addresses' )
         } )
     } )
+
+    describe( 'ST_Distance_Sphere axis order (expects lat first)', () => {
+        test( 'nearPoint builds both distance points as ST_Point( lat, lon )', async () => {
+            const connection = fakeConnection( { rows: [] } )
+            await OsmDuckQuery.nearPoint( { connection, lat: 52.49, lon: 13.29, radiusMeters: 200, tagKey: 'shop', tagValues: [ 'supermarket' ], limit: 5 } )
+            const sql = connection.seen[ 0 ]
+            expect( sql ).toContain( 'ST_Distance_Sphere( ST_Point( lat, lon ), ST_Point( 52.49, 13.29 ) )' )
+            expect( sql ).not.toContain( 'ST_Point( 13.29, 52.49 )' )
+        } )
+
+        test( 'nearestAddress flips the stored lon/lat geometry', async () => {
+            const connection = fakeConnection( { rows: [] } )
+            await OsmDuckQuery.nearestAddress( { connection, lat: 52.5, lon: 13.3, radiusMeters: 100 } )
+            expect( connection.seen[ 0 ] ).toContain( 'ST_Distance_Sphere( ST_FlipCoordinates( geom ), ST_Point( 52.5, 13.3 ) )' )
+        } )
+    } )
 } )

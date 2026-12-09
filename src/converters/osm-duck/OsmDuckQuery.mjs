@@ -32,12 +32,15 @@ export class OsmDuckQuery {
         const radius = OsmDuckQuery.#assertRadius( { radiusMeters } )
         const cappedLimit = OsmDuckQuery.#cap( { limit } )
         const box = OsmDuckQuery.#bbox( { lat, lon, radiusMeters: radius } )
-        const point = `ST_Point( ${lon}, ${lat} )`
+        // ST_Distance_Sphere expects [lat, lon] axis order (measured: ST_Point(13,52)
+        // to ST_Point(14,52) gives 111 km, the lat/lon form 68.5 km — the true 1° of
+        // longitude at 52°N). Both points are therefore built as ST_Point( lat, lon ).
+        const point = `ST_Point( ${lat}, ${lon} )`
         // The RTREE envelope prefilter runs on the raw geom (works for POINT and
-        // POLYGON). Exact distance uses the materialised centroid ST_Point(lon,lat)
-        // because ST_Distance_Sphere only accepts POINT geometries (area-mapped POIs
-        // like building=* are polygons).
-        const centroid = 'ST_Point( lon, lat )'
+        // POLYGON). Exact distance uses the materialised centroid columns because
+        // ST_Distance_Sphere only accepts POINT geometries (area-mapped POIs like
+        // building=* are polygons).
+        const centroid = 'ST_Point( lat, lon )'
         const envelope = `ST_MakeEnvelope( ${box.minLon}, ${box.minLat}, ${box.maxLon}, ${box.maxLat} )`
         const tagClause = OsmDuckQuery.#filterClause( { tagKey, tagValues, selection, categories } )
         const sql = [
@@ -124,13 +127,14 @@ export class OsmDuckQuery {
         OsmDuckQuery.#assertCoordinate( { lat, lon } )
         const radius = OsmDuckQuery.#assertRadius( { radiusMeters } )
         const box = OsmDuckQuery.#bbox( { lat, lon, radiusMeters: radius } )
-        const point = `ST_Point( ${lon}, ${lat} )`
+        // [lat, lon] axis order for ST_Distance_Sphere (see nearPoint); geom is lon/lat.
+        const point = `ST_Point( ${lat}, ${lon} )`
         const sql = [
             'SELECT feature_id, street, place, housenumber, postcode, city, ST_X( geom ) AS lon, ST_Y( geom ) AS lat,',
-            `  ST_Distance_Sphere( geom, ${point} ) AS distance_meters`,
+            `  ST_Distance_Sphere( ST_FlipCoordinates( geom ), ${point} ) AS distance_meters`,
             'FROM addresses',
             `WHERE ST_Intersects( geom, ST_MakeEnvelope( ${box.minLon}, ${box.minLat}, ${box.maxLon}, ${box.maxLat} ) )`,
-            `  AND ST_Distance_Sphere( geom, ${point} ) <= ${radius}`,
+            `  AND ST_Distance_Sphere( ST_FlipCoordinates( geom ), ${point} ) <= ${radius}`,
             'ORDER BY distance_meters ASC',
             'LIMIT 1'
         ].join( '\n' )
