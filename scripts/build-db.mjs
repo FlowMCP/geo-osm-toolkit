@@ -7,7 +7,7 @@
 // Paths/config come from environment variables (project rule: never argv):
 //   OSM_PBF          absolute path to the input .osm.pbf (required)
 //   OSM_PY           absolute path to the QuackOSM venv python (required)
-//   OSM_DB           output .duckdb path (default ~/.flowmcp/data/osm/osm.duckdb)
+//   OSM_DB           output .duckdb path (default ~/.flowmcp/data/osm/osm-poi.duckdb)
 //   OSM_SCRATCH      QuackOSM working dir + duckdb temp (default ~/.flowmcp/data/osm/scratch)
 //   OSM_MEMORY_LIMIT duckdb memory_limit for the load (default 4GB)
 //
@@ -56,7 +56,7 @@ const run = async () => {
     const pbf = requireEnv( { name: 'OSM_PBF' } )
     const python = requireEnv( { name: 'OSM_PY' } )
     const dbPath = process.env.OSM_DB === undefined || process.env.OSM_DB.length === 0
-        ? `${HOME}/.flowmcp/data/osm/osm.duckdb`
+        ? `${HOME}/.flowmcp/data/osm/osm-poi.duckdb`
         : process.env.OSM_DB
     const scratch = process.env.OSM_SCRATCH === undefined || process.env.OSM_SCRATCH.length === 0
         ? `${HOME}/.flowmcp/data/osm/scratch`

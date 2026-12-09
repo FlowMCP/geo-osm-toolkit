@@ -102,7 +102,7 @@ me"* from a cold local snapshot, with no rate limits.
 ```bash
 OSM_PBF=/path/germany-latest.osm.pbf \
 OSM_PY=/path/venv/bin/python \
-OSM_DB="$HOME/.flowmcp/data/osm/osm.duckdb" \
+OSM_DB="$HOME/.flowmcp/data/osm/osm-poi.duckdb" \
 OSM_SCRATCH=/path/scratch \
 node scripts/build-db.mjs
 ```
