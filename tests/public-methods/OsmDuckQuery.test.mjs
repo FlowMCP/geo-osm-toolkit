@@ -62,6 +62,23 @@ describe( 'OsmDuckQuery', () => {
     } )
 
 
+    describe( 'tags conversion', () => {
+        test( 'DuckDBMapValue { entries } becomes a plain object', async () => {
+            const rows = [ { feature_id: 'node/5', lon: 10.7, lat: 47.57, name: 'Uhrenturm', tags: { entries: [ { key: 'man_made', value: 'tower' }, { key: 'name', value: 'Uhrenturm' } ] }, distance_meters: 3 } ]
+            const connection = fakeConnection( { rows } )
+            const { results } = await OsmDuckQuery.nearPoint( { connection, lat: 47.57, lon: 10.7, radiusMeters: 100 } )
+            expect( results[ 0 ].tags ).toEqual( { man_made: 'tower', name: 'Uhrenturm' } )
+        } )
+
+        test( 'discoverCategories classifies DuckDBMapValue tags', async () => {
+            const rows = [ { feature_id: 'node/6', lon: 10.7, lat: 47.57, name: 'X', tags: { entries: [ { key: 'amenity', value: 'pharmacy' } ] }, distance_meters: 1 } ]
+            const connection = fakeConnection( { rows } )
+            const { categories } = await OsmDuckQuery.discoverCategories( { connection, lat: 47.57, lon: 10.7, radiusMeters: 100 } )
+            expect( categories ).toEqual( [ { id: 'pharmacy', count: 1 } ] )
+        } )
+    } )
+
+
     describe( '.inBoundingBox() / .countInBoundingBox()', () => {
         test( 'small bbox uses the RTREE stage', async () => {
             const connection = fakeConnection( { rows: [] } )

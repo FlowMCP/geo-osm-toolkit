@@ -276,6 +276,10 @@ export class OsmDuckQuery {
     static #plainTags( { tags } ) {
         if( tags === null || tags === undefined ) { return {} }
         if( tags instanceof Map ) { return Object.fromEntries( tags ) }
+        // @duckdb/node-api returns MAP columns as DuckDBMapValue { entries: [ { key, value } ] }
+        if( Array.isArray( tags.entries ) ) {
+            return Object.fromEntries( tags.entries.map( ( entry ) => [ String( entry.key ), entry.value === null ? null : String( entry.value ) ] ) )
+        }
         return tags
     }
 
