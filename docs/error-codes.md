@@ -57,3 +57,32 @@ with the code as the message prefix. Severity: all are ERROR (the method aborts)
 
 Pick the right prefix, use the next free number, document it here in the same
 turn the code is introduced.
+
+## Routing query — `OsmRouteQuery` (`OSM-ROUTE-*`)
+
+| Code | Meaning |
+|------|---------|
+| `OSM-ROUTE-001` | Connection with `runAndReadAll()` required (open `osm-route.duckdb`, spatial loaded) |
+| `OSM-ROUTE-002` | A point is not `{ lat, lon }` within range |
+| `OSM-ROUTE-003` | `to` must be an array of 1..50 points |
+| `OSM-ROUTE-004` | Unknown mode (allowed: foot, bike, car) |
+| `OSM-ROUTE-005` | `speedKmh` missing or outside 1..200 |
+| `OSM-ROUTE-007` | `includeGeometry` must be true or false |
+| `OSM-ROUTE-008` | No usable way within ~300 m of the origin |
+| `OSM-ROUTE-009` | Points span more than 0.5° (~50 km) |
+
+Unreachable targets are not errors: they come back as `reachable: false` with a `reason`.
+
+## Routing build — `OsmRouteConverter` (`OSM-ROUTE-BUILD-*`) and `scripts/build-route.mjs` (`OSM-ROUTE-SCRIPT-*`)
+
+| Code | Meaning |
+|------|---------|
+| `OSM-ROUTE-BUILD-001` | Connection with `run()` required |
+| `OSM-ROUTE-BUILD-002` | A path or build date is empty |
+| `OSM-ROUTE-BUILD-003` | Region name must match `[a-z0-9-]+` |
+| `OSM-ROUTE-BUILD-004` | `regions` must be a non-empty array |
+| `OSM-ROUTE-SCRIPT-001` | Required environment variable missing |
+| `OSM-ROUTE-SCRIPT-002` | Input `.osm.pbf` not found |
+| `OSM-ROUTE-SCRIPT-003` | Stage files missing for a region (run step `stage` first) |
+| `OSM-ROUTE-SCRIPT-004` | A stale `<db>.building` exists |
+| `OSM-ROUTE-SCRIPT-005` | `OSM_ROUTE_STEP` is not `stage` or `assemble` |

@@ -17,3 +17,5 @@ export { FlowMcpAdapter } from './adapters/FlowMcpAdapter.mjs'
 // .duckdb (+RTREE) and query it server-less/offline. Driver is injected (DI).
 export { OsmDuckConverter } from './converters/osm-duck/OsmDuckConverter.mjs'
 export { OsmDuckQuery } from './converters/osm-duck/OsmDuckQuery.mjs'
+export { OsmRouteConverter } from './converters/osm-route/OsmRouteConverter.mjs'
+export { OsmRouteQuery } from './converters/osm-route/OsmRouteQuery.mjs'

@@ -126,6 +126,61 @@ await OsmDuckQuery.health( { connection } )            // counts + buildDate + s
 re-bake with an atomic swap (see the `osm-refresh` skill). The `geoOsmHealth`
 tool's staleness signal (`GEO-OSM-HEALTH-005`) is *when*; the skill is *how*.
 
+## Routing network (local)
+
+A third local file, `osm-route.duckdb`, holds the way network for **travel
+distance and time** on foot, by bike or by car — offline, without a routing
+server, built with DuckDB alone (`ST_ReadOSM`, no external tool).
+
+**Tables:** `edges` (way id, from/to node, meters, highway, name, per-mode
+direction flags `foot` / `bike_forward` / `bike_backward` / `car_forward` /
+`car_backward`, `maxspeed_kmh`, bbox columns, `geom`), `nodes` (junction nodes
+with coordinates) and `meta` (build date, regions, counts, licence). Ways are
+split at junctions; edges are stored in Hilbert order so a corridor read touches
+few row groups.
+
+**Speed is never invented.** `maxspeed_kmh` is the parsed OSM limit (`50`,
+`30 mph`, `DE:urban`, `DE:zone:30`, `walk`, …) or `NULL` when the tag is missing
+or carries no number (`none`, `signals`). At query time the caller's `speedKmh`
+is the upper bound; for `car` a lower mapped limit wins.
+
+**Build** (`scripts/build-route.mjs`, env-var driven, every value required):
+two steps, so regions can be added later without redoing earlier work.
+
+```bash
+export OSM_DUCK_MODULE=/path/node_modules/@duckdb/node-api/lib/index.js \
+       OSM_ROUTE_STAGE=/path/route-stage OSM_TEMP=/path/tmp OSM_MEMORY_LIMIT=2GB OSM_THREADS=2
+
+# 1. stage one region (once per region): ways_<region>.parquet + nodes_<region>.parquet
+OSM_ROUTE_STEP=stage OSM_PBF=/path/berlin-latest.osm.pbf OSM_ROUTE_REGION=berlin node scripts/build-route.mjs
+
+# 2. assemble every staged region into the DB (atomic swap, old DB kept as .previous)
+OSM_ROUTE_STEP=assemble OSM_ROUTE_REGIONS=berlin OSM_ROUTE_DB="$HOME/.flowmcp/data/osm/osm-route.duckdb" \
+OSM_BUILD_DATE=2026-07-16 node scripts/build-route.mjs
+```
+
+OSM ids are global, so ways crossing a region border join seamlessly when
+several regions are assembled together.
+
+**Query** — one origin, 1..50 targets, one Dijkstra run (minimising time):
+
+```js
+import { OsmRouteQuery } from 'geo-osm-toolkit'
+
+const { results } = await OsmRouteQuery.travelTime( {
+    connection,                                   // open osm-route.duckdb, spatial loaded
+    from: { lat: 52.4919, lon: 13.2973 },
+    to: [ { lat: 52.5360, lon: 13.4170 } ],
+    mode: 'foot',                                 // foot | bike | car
+    speedKmh: 4.5,                                // required, upper bound
+    includeGeometry: false
+} )
+// results[ 0 ] -> { reachable, meters, minutes, straightMeters, originSnapMeters, targetSnapMeters, wayIds }
+```
+
+Each point is attached to every usable edge within 50 m of the nearest one, so
+a dead-end driveway next to the address does not make a target unreachable.
+
 ## Over-fetch > under-fetch (Memo 100 R16)
 
 One union query = one API slot; ten single queries = ten slots + cooldowns →
@@ -135,7 +190,9 @@ sends a descriptive `User-Agent` (a generic one triggers HTTP 406).
 
 ## Scope
 
-Point/area POI discovery only. **No routing, no topology.** Events are not in OSM
+POI discovery plus travel distance/time over the local routing network
+(`OsmRouteQuery`). No turn restrictions, traffic or public transport timetables
+in routing; the live Overpass path has no routing at all. Events are not in OSM
 (use kulturdaten.berlin). S-Bahn is folded into station/halt (not cleanly
 separable outside Berlin/Hamburg); `stop_position` is never exposed.
 
@@ -145,7 +202,9 @@ See [docs/error-codes.md](./docs/error-codes.md). Overpass prefixes: `OVP-CLIENT
 (engine), `QB-*` (query builder), `CAT-*` (catalog), `SEL-*` (selections),
 `NORM-*` (normalizer), `ODM-*` / `ODM-QL-*` (methods / raw-query guards). DuckDB
 backend prefixes: `OSM-CONV-*` (converter), `OSM-QUERY-*` (query), `OSM-BUILD-*`
-(build script), `OSM-EXPORT-*` (QuackOSM export).
+(build script), `OSM-EXPORT-*` (QuackOSM export). Routing prefixes:
+`OSM-ROUTE-*` (query), `OSM-ROUTE-BUILD-*` (converter), `OSM-ROUTE-SCRIPT-*`
+(build script).
 
 ## Data policy & attribution
 
