@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `OsmRouteQuery.travelTime` — network distance and time from one origin to
   1..50 targets (Dijkstra over a corridor), multi-candidate snapping, optional
   MultiLineString geometry.
+- `OsmGeocodeQuery` — local forward and reverse geocoding over `osm-map` and
+  `osm-poi` (house number → street → named object → place → postcode). A city
+  narrows the search through its boundary polygon; several matching places give
+  `ambiguous` with candidates, never a guessed hit. `parseQuery` splits free text.
 
 ## [0.1.0] - 2026-06-04
 

@@ -88,3 +88,14 @@ Unreachable targets are not errors: they come back as `reachable: false` with a 
 | `OSM-ROUTE-SCRIPT-003` | Stage files missing for a region (run step `stage` first) |
 | `OSM-ROUTE-SCRIPT-004` | A stale `<db>.building` exists |
 | `OSM-ROUTE-SCRIPT-005` | `OSM_ROUTE_STEP` is not `stage` or `assemble` |
+
+## Geocoding — `OsmGeocodeQuery` (`OSM-GEOCODE-*`)
+
+| Code | Meaning |
+|------|---------|
+| `OSM-GEOCODE-001` | `parseQuery`: query is empty or not a string |
+| `OSM-GEOCODE-002` | `forward`: neither street nor place given |
+| `OSM-GEOCODE-003` | `reverse`: lat/lon outside the valid range |
+| `OSM-GEOCODE-004` | `reverse`: radiusMeters not in (0, 1000] |
+| `OSM-GEOCODE-005` | No open DuckDB connection injected |
+| `OSM-GEOCODE-006` | `catalogs { map, poi }` missing or not a plain identifier |

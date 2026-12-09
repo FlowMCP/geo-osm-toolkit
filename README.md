@@ -183,6 +183,35 @@ const { results } = await OsmRouteQuery.travelTime( {
 Each point is attached to every usable edge (up to 12) within 50 m of the nearest one, so
 a dead-end driveway next to the address does not make a target unreachable.
 
+## Geocoding (local)
+
+`OsmGeocodeQuery` turns an address into a point and a point into an address
+from the two local files, without a web service. Attach both to one connection
+and name the catalogs:
+
+```js
+import { OsmGeocodeQuery } from 'geo-osm-toolkit'
+
+await connection.run( "ATTACH '/path/osm-map.duckdb' AS osm_map (READ_ONLY); ATTACH '/path/osm-poi.duckdb' AS osm_poi (READ_ONLY)" )
+const catalogs = { map: 'osm_map', poi: 'osm_poi' }
+
+const { parsed } = OsmGeocodeQuery.parseQuery( { query: 'Seesener Straße 10, 10709 Berlin' } )
+const hit = await OsmGeocodeQuery.forward( Object.assign( { connection, catalogs }, parsed ) )
+// hit -> { status: 'found' | 'ambiguous' | 'not_found', anchorLevel, location, candidates }
+
+await OsmGeocodeQuery.reverse( { connection, catalogs, lat: 52.4919, lon: 13.2973, radiusMeters: 100 } )
+// -> { address: { street, housenumber, postcode, city, distanceMeters, … }, admin }
+```
+
+The search goes house number → street (addresses, then the street geometry) →
+named object such as a square or landmark → place (admin boundary) → postcode.
+A city narrows every step through its boundary polygon, so addresses without an
+`addr:city` tag are found too. House number ranges (`10-13`) match a number
+inside them. When the matches are spread over several places the answer is
+`ambiguous` with candidates. Free text is understood in the form
+`Street 10, 12345 City`, `Square, City` or a single city name; anything else is
+left to an online geocoder.
+
 ## Over-fetch > under-fetch (Memo 100 R16)
 
 One union query = one API slot; ten single queries = ten slots + cooldowns →
@@ -192,8 +221,8 @@ sends a descriptive `User-Agent` (a generic one triggers HTTP 406).
 
 ## Scope
 
-POI discovery plus travel distance/time over the local routing network
-(`OsmRouteQuery`). No turn restrictions, traffic or public transport timetables
+POI discovery, local geocoding (`OsmGeocodeQuery`) plus travel distance/time
+over the local routing network (`OsmRouteQuery`). No turn restrictions, traffic or public transport timetables
 in routing; the live Overpass path has no routing at all. Events are not in OSM
 (use kulturdaten.berlin). S-Bahn is folded into station/halt (not cleanly
 separable outside Berlin/Hamburg); `stop_position` is never exposed.
@@ -206,7 +235,7 @@ See [docs/error-codes.md](./docs/error-codes.md). Overpass prefixes: `OVP-CLIENT
 backend prefixes: `OSM-CONV-*` (converter), `OSM-QUERY-*` (query), `OSM-BUILD-*`
 (build script), `OSM-EXPORT-*` (QuackOSM export). Routing prefixes:
 `OSM-ROUTE-*` (query), `OSM-ROUTE-BUILD-*` (converter), `OSM-ROUTE-SCRIPT-*`
-(build script).
+(build script). Geocoding prefix: `OSM-GEOCODE-*`.
 
 ## Data policy & attribution
 
