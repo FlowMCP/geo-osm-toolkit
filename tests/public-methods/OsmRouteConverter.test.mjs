@@ -50,7 +50,7 @@ describe( 'OsmRouteConverter', () => {
             const reported = []
             const { timings } = await OsmRouteConverter.assemble( { connection, stageDir: '/s', buildDate: '2026-07-16', regions: [ 'berlin', 'brandenburg' ], partitions: 2, onStep: ( t ) => reported.push( t.label ) } )
             const labels = timings.map( ( t ) => t.label )
-            expect( labels ).toEqual( [ 'ways', 'refs', 'junctions', 'points', 'free-refs', 'edge-table', 'edges-1/2', 'edges-2/2', 'edges', 'nodes', 'rtree', 'meta', 'cleanup' ] )
+            expect( labels ).toEqual( [ 'ways', 'refs', 'junctions', 'points', 'free-refs', 'edge-table', 'edges-1/2', 'edges-2/2', 'edges', 'nodes', 'meta', 'cleanup' ] )
             expect( reported ).toEqual( labels )
             expect( connection.seen[ 0 ] ).toContain( "'/s/ways_berlin.parquet', '/s/ways_brandenburg.parquet'" )
             expect( connection.seen[ 0 ] ).toContain( 'PARTITION BY way_id' )

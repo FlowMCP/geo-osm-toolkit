@@ -13,7 +13,9 @@
 //   2. assemble   — read EVERY staged region, deduplicate by OSM id (ids are
 //      global, so ways crossing a region border join seamlessly), derive the
 //      per-mode access flags, split ways at junctions and write the tables
-//      `edges`, `nodes` and `meta` plus an RTREE index on edges.geom.
+//      `edges`, `nodes` and `meta`. No RTREE: building one for Germany needs
+//      more than 2 GB (it cannot spill); edges carry min/max columns in Hilbert
+//      order instead, which prune by zonemap just as fast.
 //
 // Access rules live only in assemble, so a rule change needs a re-assemble,
 // never a re-stage. Speeds are NOT stored as defaults: `maxspeed_kmh` is the
@@ -250,7 +252,6 @@ export class OsmRouteConverter {
     SEMI JOIN ( SELECT from_node AS node_id FROM edges UNION SELECT to_node FROM edges ) used ON p.node_id = used.node_id
     WHERE p.is_split
     GROUP BY p.node_id` },
-            { label: 'rtree', sql: 'CREATE INDEX edges_geom_rtree ON edges USING RTREE ( geom )' },
             { label: 'meta', sql: `CREATE TABLE meta AS SELECT
     ${OsmRouteConverter.#quote( { value: buildDate } )} AS build_date,
     ${OsmRouteConverter.#quote( { value: regions.join( ',' ) } )} AS regions,

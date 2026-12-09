@@ -5,7 +5,7 @@
 // (see OsmRouteConverter). One origin, one or more targets, one mode.
 //
 //   1. Snap the origin and every target onto the nearest edge the mode may use
-//      (RTREE envelope prefilter, exact distance in JS).
+//      (bbox-column prefilter in Hilbert order, exact distance in JS).
 //   2. Load only the edges inside the bounding box of all points plus padding.
 //   3. One Dijkstra run from the origin, minimising time, until every target is
 //      settled. Time per edge = meters / speed.
@@ -25,8 +25,8 @@ const MAX_SPAN_DEG = 0.5
 const MIN_PAD_DEG = 0.01
 const PAD_FACTOR = 0.2
 const SNAP_LAT_DEG = 0.003
-const SNAP_CANDIDATES = 8
-const SNAP_KEEP = 4
+const SNAP_CANDIDATES = 12
+const SNAP_KEEP = 12
 const SNAP_SLACK_METERS = 50
 const MIN_SPEED_KMH = 1
 const MAX_SPEED_KMH = 200
@@ -119,11 +119,11 @@ export class OsmRouteQuery {
     static async #snap( { connection, point, columns } ) {
         const dLat = SNAP_LAT_DEG
         const dLon = SNAP_LAT_DEG / Math.cos( point.lat * Math.PI / 180 )
-        const envelope = `ST_MakeEnvelope( ${point.lon - dLon}, ${point.lat - dLat}, ${point.lon + dLon}, ${point.lat + dLat} )`
         const sql = `WITH near AS MATERIALIZED (
     SELECT edge_id, way_id, from_node, to_node, meters, ${columns.forward} AS fwd, ${columns.backward} AS bwd, geom
     FROM edges
-    WHERE ST_Intersects( geom, ${envelope} ) AND ( ${columns.forward} OR ${columns.backward} )
+    WHERE max_lon >= ${point.lon - dLon} AND min_lon <= ${point.lon + dLon} AND max_lat >= ${point.lat - dLat} AND min_lat <= ${point.lat + dLat}
+        AND ( ${columns.forward} OR ${columns.backward} )
 )
 SELECT edge_id, way_id, from_node, to_node, meters, fwd, bwd,
     ST_LineLocatePoint( geom, ST_Point( ${point.lon}, ${point.lat} ) ) AS fraction,
@@ -153,7 +153,7 @@ LIMIT ${SNAP_CANDIDATES}`
                     snapMeters
                 }
             } )
-            .sort( ( a, b ) => a.snapMeters - b.snapMeters )
+            .sort( ( a, b ) => ( a.snapMeters - b.snapMeters ) || ( a.edgeId - b.edgeId ) )
         const limit = scored[ 0 ].snapMeters + SNAP_SLACK_METERS
         const candidates = scored
             .filter( ( c ) => c.snapMeters <= limit )

@@ -180,7 +180,7 @@ const { results } = await OsmRouteQuery.travelTime( {
 // results[ 0 ] -> { reachable, meters, minutes, straightMeters, originSnapMeters, targetSnapMeters, wayIds }
 ```
 
-Each point is attached to every usable edge within 50 m of the nearest one, so
+Each point is attached to every usable edge (up to 12) within 50 m of the nearest one, so
 a dead-end driveway next to the address does not make a target unreachable.
 
 ## Over-fetch > under-fetch (Memo 100 R16)
